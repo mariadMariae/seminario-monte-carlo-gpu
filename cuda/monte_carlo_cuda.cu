@@ -114,11 +114,18 @@ int main(int argc, char **argv)
     CHECK(cudaMemcpy(h_soma_f,  d_soma_f,  total_threads * sizeof(double), cudaMemcpyDeviceToHost));
     CHECK(cudaMemcpy(h_soma_f2, d_soma_f2, total_threads * sizeof(double), cudaMemcpyDeviceToHost));
 
-    // TODO (Arthur): somar os dois vetores e calcular:
-    //   media    = Sf / n
-    //   variacao = Sf2 / n - media * media
-    //   sigma    = sqrt(variacao / n)
-    double media = 0.0, sigma = 0.0;
+    // Soma final na CPU: junta as parciais de todas as threads.
+    double Sf = 0.0, Sf2 = 0.0;
+    for (int i = 0; i < total_threads; i++) {
+        Sf  += h_soma_f[i];
+        Sf2 += h_soma_f2[i];
+    }
+
+    // Volume do intervalo [0,1] = 1, então o resultado é a própria média.
+    double media    = Sf / (double) n;
+    double variacao = Sf2 / (double) n - media * media;
+    if (variacao < 0.0) variacao = 0.0;   // evita sqrt de negativo por arredondamento
+    double sigma    = sqrt(variacao / (double) n);
 
     double t3 = agora();
 
