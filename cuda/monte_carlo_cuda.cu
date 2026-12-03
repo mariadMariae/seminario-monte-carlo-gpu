@@ -123,7 +123,11 @@ int main(int argc, char **argv)
 
     // Volume do intervalo [0,1] = 1, então o resultado é a própria média.
     double media    = Sf / (double) n;
-    double variacao = Sf2 / (double) n - media * media;
+
+    // Variância amostral (N-1). Com n <= 1 não há como estimá-la.
+    double variacao = 0.0;
+    if (n > 1)
+        variacao = (Sf2 - (double) n * media * media) / ((double) n - 1.0);
     if (variacao < 0.0) variacao = 0.0;   // evita sqrt de negativo por arredondamento
     double sigma    = sqrt(variacao / (double) n);
 
