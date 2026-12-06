@@ -15,3 +15,13 @@
 O gráfico obrigatório compara tempo de execução por tamanho da entrada entre OpenMP e CUDA. Identificar a referência de cada speedup. Distinguir o erro estatístico da integral da variação dos tempos entre repetições.
 
 Guardar as medições em `dados/` e os gráficos em `graficos/`. Não registrar resultados simulados como medições de execução.
+
+## Rodar a bateria numa máquina nova
+
+Em Linux ou WSL2, com GPU NVIDIA:
+
+```bash
+bash testes/roda_maquina.sh
+```
+
+O script pergunta o nome da máquina, oferece instalar pelo apt o que faltar (GSL, Open MPI, CUDA Toolkit; nunca o driver), roda CUDA (`cuda/verifica.sh`), Serial e MPI (código do seminário MPI no commit `1ba49ce`) com as mesmas cargas e repetições, grava tudo em `testes/dados/<nome>/` e gera `resultados_<nome>_<data>.tar.gz` para enviar. Teste rápido: `bash testes/roda_maquina.sh -r 1 10000000`.

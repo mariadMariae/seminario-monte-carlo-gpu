@@ -1,2 +1,3 @@
 cuda/monte_carlo_cuda_float
 cuda/monte_carlo_cuda
+resultados_*.tar.gz
