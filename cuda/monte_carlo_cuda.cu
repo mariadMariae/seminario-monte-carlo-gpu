@@ -142,10 +142,10 @@ int main(int argc, char **argv)
            "double",
 #endif
            n, total_threads);
-    printf("result = % .6f\n", media);
-    printf("sigma  = % .6f\n", sigma);
-    printf("exact  = % .6f\n", exato);
-    printf("error  = % .6f = %.2g sigma\n", media - exato,
+    printf("result = % .10f\n", media);
+    printf("sigma  = % .10f\n", sigma);
+    printf("exact  = % .10f\n", exato);
+    printf("error  = % .10f = %.2g sigma\n", media - exato,
            sigma > 0 ? fabs(media - exato) / sigma : 0.0);
     printf("tempo aquecimento = %.6f s\n", t1 - t0);
     printf("tempo preparacao  = %.6f s\n", t2 - t1);
