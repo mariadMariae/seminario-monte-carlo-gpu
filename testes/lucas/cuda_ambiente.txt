@@ -1,0 +1,58 @@
+=== Registro do Ambiente de Execução (CUDA) ===
+Data/Hora : 2026-12-06T21:35:52-03:00
+Repositório: /mnt/c/dev/seminario-monte-carlo-gpu
+Branch    : feat/teste
+Commit    : 00979c1a986b1c647ca626ae225743ab95e016e7
+Status git: 27 arquivo(s) modificado(s)
+
+--- Parâmetros do código-fonte (cuda/monte_carlo_cuda.cu) ---
+#define SEMENTE 42
+#define THREADS_POR_BLOCO 256
+#define BLOCOS 1024   // total de threads = 1024 * 256 = 262.144
+Cargas (calls) : 1000000 10000000 100000000 500000000 1000000000
+Precisões      : double mista
+Repetições     : 5
+
+--- Comandos de compilação ---
+double: nvcc -O2 cuda/monte_carlo_cuda.cu -o monte_carlo_cuda -lm
+mista : nvcc -O2 -DUSE_FLOAT cuda/monte_carlo_cuda.cu -o monte_carlo_cuda_float -lm
+
+--- Versão do NVCC ---
+nvcc: NVIDIA (R) Cuda compiler driver
+Copyright (c) 2005-2024 NVIDIA Corporation
+Built on Thu_Mar_28_02:18:24_PDT_2024
+Cuda compilation tools, release 12.4, V12.4.131
+Build cuda_12.4.r12.4/compiler.34097967_0
+
+--- GPU (nvidia-smi) ---
+name, driver_version, memory.total [MiB], compute_cap
+NVIDIA GeForce GTX 1660, 610.88, 6144 MiB, 7.5
+
+--- CPU e Memória ---
+Architecture:                            x86_64
+CPU(s):                                  12
+Model name:                              Intel(R) Core(TM) i7-8700 CPU @ 3.20GHz
+Thread(s) per core:                      2
+Core(s) per socket:                      6
+Socket(s):                               1
+L1d cache:                               192 KiB (6 instances)
+L1i cache:                               192 KiB (6 instances)
+L2 cache:                                1.5 MiB (6 instances)
+L3 cache:                                12 MiB (1 instance)
+NUMA node0 CPU(s):                       0-11
+Vulnerability L1tf:                      Mitigation; PTE Inversion; VMX conditional cache flushes, SMT vulnerable
+               total        used        free      shared  buff/cache   available
+Mem:           7.7Gi       705Mi       6.3Gi       6.5Mi       862Mi       7.0Gi
+Swap:          2.0Gi          0B       2.0Gi
+
+--- Sistema Operacional ---
+Linux Lucas 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 26.04 LTS"
+VERSION="26.04 (Resolute Raccoon)"
+
+--- Regiões cronometradas (clock_gettime CLOCK_MONOTONIC) ---
+1. tempo_aquecimento : cudaFree(0) (criação do contexto da GPU; fora da comparação principal)
+2. tempo_preparacao  : cudaMalloc + kernel_init (curand_init Philox)
+3. tempo_calculo     : kernel_calculo + cudaDeviceSynchronize + cudaMemcpy D->H + soma na CPU + média/sigma (comparado com Serial e MPI)
+4. tempo_prep_calc   : tempo_preparacao + tempo_calculo
+5. tempo_total       : tempo_aquecimento + tempo_preparacao + tempo_calculo
