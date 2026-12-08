@@ -1,0 +1,528 @@
+
+Máquina        : lucas
+Saída          : testes/dados/lucas/
+Cargas (calls) : 1000000 10000000 100000000 500000000 1000000000
+Repetições     : 5
+OpenMP (T)     : 1 4 8 12 (núcleos lógicos: 12)
+MPI (P)        : 1 4 8 (núcleos lógicos: 12)
+Tempo estimado : cerca de 3 min (varia com a máquina)
+Dica: deixe o notebook na tomada e feche programas pesados enquanto roda.
+
+================================================================================
+CUDA (cuda/verifica.sh)
+================================================================================
+================================================================================
+Verificação e Benchmark CUDA - Monte Carlo PLAIN (f(x) = 1/(1+x^2), [0,1])
+================================================================================
+Cargas (calls) : 1000000 10000000 100000000 500000000 1000000000
+Precisões      : double mista
+Repetições     : 5
+Compilando versão double: nvcc -O2 monte_carlo_cuda.cu -lm
+Compilando versão mista : nvcc -O2 -DUSE_FLOAT monte_carlo_cuda.cu -lm
+
+--------------------------------------------------------------------------------
+Carga: calls = 1000000
+--------------------------------------------------------------------------------
+[double] rep 1/5  result = 0.7853138424  sigma = 0.0001606843  calc = 0.002421 s  prep = 0.009889 s  aq = 0.182614 s  total = 0.194924 s  OK (0.52 sigma)
+[double] rep 2/5  result = 0.7853138424  sigma = 0.0001606843  calc = 0.002535 s  prep = 0.006085 s  aq = 0.149323 s  total = 0.157943 s  OK (0.52 sigma)
+[double] rep 3/5  result = 0.7853138424  sigma = 0.0001606843  calc = 0.002496 s  prep = 0.007151 s  aq = 0.161649 s  total = 0.171296 s  OK (0.52 sigma)
+[double] rep 4/5  result = 0.7853138424  sigma = 0.0001606843  calc = 0.002594 s  prep = 0.006287 s  aq = 0.163032 s  total = 0.171913 s  OK (0.52 sigma)
+[double] rep 5/5  result = 0.7853138424  sigma = 0.0001606843  calc = 0.002555 s  prep = 0.007086 s  aq = 0.196783 s  total = 0.206424 s  OK (0.52 sigma)
+  -> Resumo double (n=5): calc = 0.002520 +/- 0.000066 s (CV=2.61%) | prep = 0.007300 s | aq = 0.170680 s | total = 0.180500 s | vazao = 396.79 M calls/s [OK]
+[mista ] rep 1/5  result = 0.7853138425  sigma = 0.0001606843  calc = 0.002571 s  prep = 0.009635 s  aq = 0.160524 s  total = 0.172730 s  OK (0.52 sigma)
+[mista ] rep 2/5  result = 0.7853138425  sigma = 0.0001606843  calc = 0.002438 s  prep = 0.006343 s  aq = 0.160150 s  total = 0.168931 s  OK (0.52 sigma)
+[mista ] rep 3/5  result = 0.7853138425  sigma = 0.0001606843  calc = 0.002526 s  prep = 0.006498 s  aq = 0.148787 s  total = 0.157811 s  OK (0.52 sigma)
+[mista ] rep 4/5  result = 0.7853138425  sigma = 0.0001606843  calc = 0.002390 s  prep = 0.006790 s  aq = 0.150305 s  total = 0.159485 s  OK (0.52 sigma)
+[mista ] rep 5/5  result = 0.7853138425  sigma = 0.0001606843  calc = 0.002413 s  prep = 0.006903 s  aq = 0.147872 s  total = 0.157188 s  OK (0.52 sigma)
+  -> Resumo mista  (n=5): calc = 0.002468 +/- 0.000077 s (CV=3.14%) | prep = 0.007234 s | aq = 0.153528 s | total = 0.163229 s | vazao = 405.25 M calls/s [OK]
+
+--------------------------------------------------------------------------------
+Carga: calls = 10000000
+--------------------------------------------------------------------------------
+[double] rep 1/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.004134 s  prep = 0.006157 s  aq = 0.149561 s  total = 0.159852 s  OK (0.28 sigma)
+[double] rep 2/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.003986 s  prep = 0.006673 s  aq = 0.151157 s  total = 0.161816 s  OK (0.28 sigma)
+[double] rep 3/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.003989 s  prep = 0.006112 s  aq = 0.152269 s  total = 0.162370 s  OK (0.28 sigma)
+[double] rep 4/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.003978 s  prep = 0.006762 s  aq = 0.158060 s  total = 0.168800 s  OK (0.28 sigma)
+[double] rep 5/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.003950 s  prep = 0.006135 s  aq = 0.154640 s  total = 0.164725 s  OK (0.28 sigma)
+  -> Resumo double (n=5): calc = 0.004007 +/- 0.000072 s (CV=1.81%) | prep = 0.006368 s | aq = 0.153137 s | total = 0.163513 s | vazao = 2495.38 M calls/s [OK]
+[mista ] rep 1/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.003014 s  prep = 0.006131 s  aq = 0.147205 s  total = 0.156350 s  OK (0.28 sigma)
+[mista ] rep 2/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.002929 s  prep = 0.006753 s  aq = 0.154486 s  total = 0.164168 s  OK (0.28 sigma)
+[mista ] rep 3/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.003035 s  prep = 0.006590 s  aq = 0.150250 s  total = 0.159875 s  OK (0.28 sigma)
+[mista ] rep 4/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.003271 s  prep = 0.006303 s  aq = 0.147121 s  total = 0.156695 s  OK (0.28 sigma)
+[mista ] rep 5/5  result = 0.7854125631  sigma = 0.0000508306  calc = 0.003003 s  prep = 0.006482 s  aq = 0.149355 s  total = 0.158840 s  OK (0.28 sigma)
+  -> Resumo mista  (n=5): calc = 0.003050 +/- 0.000130 s (CV=4.25%) | prep = 0.006452 s | aq = 0.149683 s | total = 0.159186 s | vazao = 3278.26 M calls/s [OK]
+
+--------------------------------------------------------------------------------
+Carga: calls = 100000000
+--------------------------------------------------------------------------------
+[double] rep 1/5  result = 0.7854160306  sigma = 0.0000160763  calc = 0.019132 s  prep = 0.008684 s  aq = 0.150820 s  total = 0.178636 s  OK (1.11 sigma)
+[double] rep 2/5  result = 0.7854160306  sigma = 0.0000160763  calc = 0.019368 s  prep = 0.006149 s  aq = 0.146708 s  total = 0.172225 s  OK (1.11 sigma)
+[double] rep 3/5  result = 0.7854160306  sigma = 0.0000160763  calc = 0.022602 s  prep = 0.008561 s  aq = 0.157229 s  total = 0.188392 s  OK (1.11 sigma)
+[double] rep 4/5  result = 0.7854160306  sigma = 0.0000160763  calc = 0.020922 s  prep = 0.008077 s  aq = 0.164661 s  total = 0.193660 s  OK (1.11 sigma)
+[double] rep 5/5  result = 0.7854160306  sigma = 0.0000160763  calc = 0.019634 s  prep = 0.006284 s  aq = 0.149137 s  total = 0.175055 s  OK (1.11 sigma)
+  -> Resumo double (n=5): calc = 0.020332 +/- 0.001445 s (CV=7.11%) | prep = 0.007551 s | aq = 0.153711 s | total = 0.181594 s | vazao = 4918.45 M calls/s [OK]
+[mista ] rep 1/5  result = 0.7854160307  sigma = 0.0000160763  calc = 0.010644 s  prep = 0.006965 s  aq = 0.148990 s  total = 0.166599 s  OK (1.11 sigma)
+[mista ] rep 2/5  result = 0.7854160307  sigma = 0.0000160763  calc = 0.009279 s  prep = 0.006158 s  aq = 0.151649 s  total = 0.167086 s  OK (1.11 sigma)
+[mista ] rep 3/5  result = 0.7854160307  sigma = 0.0000160763  calc = 0.010779 s  prep = 0.008339 s  aq = 0.157248 s  total = 0.176366 s  OK (1.11 sigma)
+[mista ] rep 4/5  result = 0.7854160307  sigma = 0.0000160763  calc = 0.009262 s  prep = 0.006029 s  aq = 0.157554 s  total = 0.172845 s  OK (1.11 sigma)
+[mista ] rep 5/5  result = 0.7854160307  sigma = 0.0000160763  calc = 0.009271 s  prep = 0.006146 s  aq = 0.152987 s  total = 0.168404 s  OK (1.11 sigma)
+  -> Resumo mista  (n=5): calc = 0.009847 +/- 0.000791 s (CV=8.03%) | prep = 0.006727 s | aq = 0.153686 s | total = 0.170260 s | vazao = 10155.38 M calls/s [OK]
+
+--------------------------------------------------------------------------------
+Carga: calls = 500000000
+--------------------------------------------------------------------------------
+[double] rep 1/5  result = 0.7853923065  sigma = 0.0000071900  calc = 0.087022 s  prep = 0.006207 s  aq = 0.153538 s  total = 0.246767 s  OK (0.81 sigma)
+[double] rep 2/5  result = 0.7853923065  sigma = 0.0000071900  calc = 0.081070 s  prep = 0.006341 s  aq = 0.166548 s  total = 0.253959 s  OK (0.81 sigma)
+[double] rep 3/5  result = 0.7853923065  sigma = 0.0000071900  calc = 0.079047 s  prep = 0.006067 s  aq = 0.162011 s  total = 0.247125 s  OK (0.81 sigma)
+[double] rep 4/5  result = 0.7853923065  sigma = 0.0000071900  calc = 0.078391 s  prep = 0.006160 s  aq = 0.146237 s  total = 0.230788 s  OK (0.81 sigma)
+[double] rep 5/5  result = 0.7853923065  sigma = 0.0000071900  calc = 0.078267 s  prep = 0.006059 s  aq = 0.146394 s  total = 0.230720 s  OK (0.81 sigma)
+  -> Resumo double (n=5): calc = 0.080759 +/- 0.003677 s (CV=4.55%) | prep = 0.006167 s | aq = 0.154946 s | total = 0.241872 s | vazao = 6191.23 M calls/s [OK]
+[mista ] rep 1/5  result = 0.7853923066  sigma = 0.0000071900  calc = 0.033311 s  prep = 0.006415 s  aq = 0.154907 s  total = 0.194633 s  OK (0.81 sigma)
+[mista ] rep 2/5  result = 0.7853923066  sigma = 0.0000071900  calc = 0.033028 s  prep = 0.006209 s  aq = 0.148601 s  total = 0.187838 s  OK (0.81 sigma)
+[mista ] rep 3/5  result = 0.7853923066  sigma = 0.0000071900  calc = 0.033122 s  prep = 0.007142 s  aq = 0.146143 s  total = 0.186407 s  OK (0.81 sigma)
+[mista ] rep 4/5  result = 0.7853923066  sigma = 0.0000071900  calc = 0.032915 s  prep = 0.006815 s  aq = 0.163651 s  total = 0.203381 s  OK (0.81 sigma)
+[mista ] rep 5/5  result = 0.7853923066  sigma = 0.0000071900  calc = 0.032869 s  prep = 0.006105 s  aq = 0.149196 s  total = 0.188170 s  OK (0.81 sigma)
+  -> Resumo mista  (n=5): calc = 0.033049 +/- 0.000177 s (CV=0.53%) | prep = 0.006537 s | aq = 0.152500 s | total = 0.192086 s | vazao = 15129.05 M calls/s [OK]
+
+--------------------------------------------------------------------------------
+Carga: calls = 1000000000
+--------------------------------------------------------------------------------
+[double] rep 1/5  result = 0.7853939358  sigma = 0.0000050841  calc = 0.152501 s  prep = 0.006189 s  aq = 0.149833 s  total = 0.308523 s  OK (0.83 sigma)
+[double] rep 2/5  result = 0.7853939358  sigma = 0.0000050841  calc = 0.140711 s  prep = 0.006140 s  aq = 0.149402 s  total = 0.296253 s  OK (0.83 sigma)
+[double] rep 3/5  result = 0.7853939358  sigma = 0.0000050841  calc = 0.140131 s  prep = 0.006055 s  aq = 0.147446 s  total = 0.293632 s  OK (0.83 sigma)
+[double] rep 4/5  result = 0.7853939358  sigma = 0.0000050841  calc = 0.140019 s  prep = 0.006756 s  aq = 0.153086 s  total = 0.299861 s  OK (0.83 sigma)
+[double] rep 5/5  result = 0.7853939358  sigma = 0.0000050841  calc = 0.140033 s  prep = 0.006635 s  aq = 0.148892 s  total = 0.295560 s  OK (0.83 sigma)
+  -> Resumo double (n=5): calc = 0.142679 +/- 0.005498 s (CV=3.85%) | prep = 0.006355 s | aq = 0.149732 s | total = 0.298766 s | vazao = 7008.74 M calls/s [OK]
+[mista ] rep 1/5  result = 0.7853939359  sigma = 0.0000050841  calc = 0.058278 s  prep = 0.006302 s  aq = 0.147634 s  total = 0.212214 s  OK (0.83 sigma)
+[mista ] rep 2/5  result = 0.7853939359  sigma = 0.0000050841  calc = 0.058371 s  prep = 0.006815 s  aq = 0.149749 s  total = 0.214935 s  OK (0.83 sigma)
+[mista ] rep 3/5  result = 0.7853939359  sigma = 0.0000050841  calc = 0.058429 s  prep = 0.007210 s  aq = 0.148241 s  total = 0.213880 s  OK (0.83 sigma)
+[mista ] rep 4/5  result = 0.7853939359  sigma = 0.0000050841  calc = 0.058348 s  prep = 0.006385 s  aq = 0.152531 s  total = 0.217264 s  OK (0.83 sigma)
+[mista ] rep 5/5  result = 0.7853939359  sigma = 0.0000050841  calc = 0.058256 s  prep = 0.006699 s  aq = 0.146862 s  total = 0.211817 s  OK (0.83 sigma)
+  -> Resumo mista  (n=5): calc = 0.058336 +/- 0.000070 s (CV=0.12%) | prep = 0.006682 s | aq = 0.149003 s | total = 0.214022 s | vazao = 17141.96 M calls/s [OK]
+
+================================================================================
+Tabela Consolidada - Versão CUDA (tempo de cálculo comparado com Serial e MPI)
+================================================================================
+Prec           Calls     Calc(s)      DP(s)   CV(%)    Prep(s)   Aquec(s)   Total(s)   Vazao(M/s)     Result     Sigma Status
+double       1000000    0.002520   0.000066    2.61   0.007300   0.170680   0.180500       396.79 0.7853138424 0.0001606843 OK
+mista        1000000    0.002468   0.000077    3.14   0.007234   0.153528   0.163229       405.25 0.7853138425 0.0001606843 OK
+double      10000000    0.004007   0.000072    1.81   0.006368   0.153137   0.163513      2495.38 0.7854125631 0.0000508306 OK
+mista       10000000    0.003050   0.000130    4.25   0.006452   0.149683   0.159186      3278.26 0.7854125631 0.0000508306 OK
+double     100000000    0.020332   0.001445    7.11   0.007551   0.153711   0.181594      4918.45 0.7854160306 0.0000160763 OK
+mista      100000000    0.009847   0.000791    8.03   0.006727   0.153686   0.170260     10155.38 0.7854160307 0.0000160763 OK
+double     500000000    0.080759   0.003677    4.55   0.006167   0.154946   0.241872      6191.23 0.7853923065 0.0000071900 OK
+mista      500000000    0.033049   0.000177    0.53   0.006537   0.152500   0.192086     15129.05 0.7853923066 0.0000071900 OK
+double    1000000000    0.142679   0.005498    3.85   0.006355   0.149732   0.298766      7008.74 0.7853939358 0.0000050841 OK
+mista     1000000000    0.058336   0.000070    0.12   0.006682   0.149003   0.214022     17141.96 0.7853939359 0.0000050841 OK
+
+Arquivos salvos em: /mnt/c/dev/seminario-monte-carlo-gpu/testes/dados/lucas
+  - /mnt/c/dev/seminario-monte-carlo-gpu/testes/dados/lucas/cuda_execucoes.csv
+  - /mnt/c/dev/seminario-monte-carlo-gpu/testes/dados/lucas/cuda_resumo.csv
+  - /mnt/c/dev/seminario-monte-carlo-gpu/testes/dados/lucas/cuda_ambiente.txt
+
+Todas as verificações passaram
+
+================================================================================
+OpenMP (openmp/monte_carlo_openmp.c)
+================================================================================
+Compilando OpenMP double: gcc -O2 -Wall -Wextra -fopenmp openmp/monte_carlo_openmp.c -o monte_carlo_openmp -lgsl -lgslcblas -lm
+Compilando OpenMP mista : gcc -O2 -Wall -Wextra -fopenmp -DUSE_FLOAT openmp/monte_carlo_openmp.c -o monte_carlo_openmp_float -lgsl -lgslcblas -lm
+
+--- OpenMP T=1 ---
+[openmp double T=1 ] calls=1000000    rep 1/5  result = 0.7852970969  sigma = 0.0001607397  calc = 0.005413 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.005432 s  OK (0.63 sigma)
+[openmp double T=1 ] calls=1000000    rep 2/5  result = 0.7852970969  sigma = 0.0001607397  calc = 0.005593 s  prep = 0.000014 s  aq = 0.000004 s  total = 0.005611 s  OK (0.63 sigma)
+[openmp double T=1 ] calls=1000000    rep 3/5  result = 0.7852970969  sigma = 0.0001607397  calc = 0.005478 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.005497 s  OK (0.63 sigma)
+[openmp double T=1 ] calls=1000000    rep 4/5  result = 0.7852970969  sigma = 0.0001607397  calc = 0.005612 s  prep = 0.000019 s  aq = 0.000004 s  total = 0.005635 s  OK (0.63 sigma)
+[openmp double T=1 ] calls=1000000    rep 5/5  result = 0.7852970969  sigma = 0.0001607397  calc = 0.005478 s  prep = 0.000014 s  aq = 0.000004 s  total = 0.005496 s  OK (0.63 sigma)
+  -> Resumo openmp double T=1 calls=1000000 (n=5): calc = 0.005515 +/- 0.000085 s (CV=1.53%) | prep = 0.000015 s | aq = 0.000004 s | total = 0.005534 s | vazao = 181.33 M calls/s [OK]
+[openmp mista  T=1 ] calls=1000000    rep 1/5  result = 0.7852970968  sigma = 0.0001607397  calc = 0.005974 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.005993 s  OK (0.63 sigma)
+[openmp mista  T=1 ] calls=1000000    rep 2/5  result = 0.7852970968  sigma = 0.0001607397  calc = 0.005942 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.005961 s  OK (0.63 sigma)
+[openmp mista  T=1 ] calls=1000000    rep 3/5  result = 0.7852970968  sigma = 0.0001607397  calc = 0.005998 s  prep = 0.000023 s  aq = 0.000006 s  total = 0.006027 s  OK (0.63 sigma)
+[openmp mista  T=1 ] calls=1000000    rep 4/5  result = 0.7852970968  sigma = 0.0001607397  calc = 0.006114 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.006133 s  OK (0.63 sigma)
+[openmp mista  T=1 ] calls=1000000    rep 5/5  result = 0.7852970968  sigma = 0.0001607397  calc = 0.005929 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.005948 s  OK (0.63 sigma)
+  -> Resumo openmp mista  T=1 calls=1000000 (n=5): calc = 0.005991 +/- 0.000074 s (CV=1.23%) | prep = 0.000017 s | aq = 0.000004 s | total = 0.006012 s | vazao = 166.91 M calls/s [OK]
+[openmp double T=1 ] calls=10000000   rep 1/5  result = 0.7854094250  sigma = 0.0000508362  calc = 0.054677 s  prep = 0.000015 s  aq = 0.000005 s  total = 0.054697 s  OK (0.22 sigma)
+[openmp double T=1 ] calls=10000000   rep 2/5  result = 0.7854094250  sigma = 0.0000508362  calc = 0.054571 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.054590 s  OK (0.22 sigma)
+[openmp double T=1 ] calls=10000000   rep 3/5  result = 0.7854094250  sigma = 0.0000508362  calc = 0.054251 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.054270 s  OK (0.22 sigma)
+[openmp double T=1 ] calls=10000000   rep 4/5  result = 0.7854094250  sigma = 0.0000508362  calc = 0.053971 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.053990 s  OK (0.22 sigma)
+[openmp double T=1 ] calls=10000000   rep 5/5  result = 0.7854094250  sigma = 0.0000508362  calc = 0.054163 s  prep = 0.000014 s  aq = 0.000004 s  total = 0.054181 s  OK (0.22 sigma)
+  -> Resumo openmp double T=1 calls=10000000 (n=5): calc = 0.054327 +/- 0.000292 s (CV=0.54%) | prep = 0.000015 s | aq = 0.000004 s | total = 0.054346 s | vazao = 184.07 M calls/s [OK]
+[openmp mista  T=1 ] calls=10000000   rep 1/5  result = 0.7854094249  sigma = 0.0000508362  calc = 0.059578 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.059597 s  OK (0.22 sigma)
+[openmp mista  T=1 ] calls=10000000   rep 2/5  result = 0.7854094249  sigma = 0.0000508362  calc = 0.059996 s  prep = 0.000014 s  aq = 0.000004 s  total = 0.060014 s  OK (0.22 sigma)
+[openmp mista  T=1 ] calls=10000000   rep 3/5  result = 0.7854094249  sigma = 0.0000508362  calc = 0.059734 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.059753 s  OK (0.22 sigma)
+[openmp mista  T=1 ] calls=10000000   rep 4/5  result = 0.7854094249  sigma = 0.0000508362  calc = 0.059830 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.059849 s  OK (0.22 sigma)
+[openmp mista  T=1 ] calls=10000000   rep 5/5  result = 0.7854094249  sigma = 0.0000508362  calc = 0.059706 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.059725 s  OK (0.22 sigma)
+  -> Resumo openmp mista  T=1 calls=10000000 (n=5): calc = 0.059769 +/- 0.000156 s (CV=0.26%) | prep = 0.000015 s | aq = 0.000004 s | total = 0.059788 s | vazao = 167.31 M calls/s [OK]
+[openmp double T=1 ] calls=100000000  rep 1/5  result = 0.7854122012  sigma = 0.0000160764  calc = 0.557672 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.557691 s  OK (0.87 sigma)
+[openmp double T=1 ] calls=100000000  rep 2/5  result = 0.7854122012  sigma = 0.0000160764  calc = 0.549424 s  prep = 0.000014 s  aq = 0.000004 s  total = 0.549442 s  OK (0.87 sigma)
+[openmp double T=1 ] calls=100000000  rep 3/5  result = 0.7854122012  sigma = 0.0000160764  calc = 0.555727 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.555746 s  OK (0.87 sigma)
+[openmp double T=1 ] calls=100000000  rep 4/5  result = 0.7854122012  sigma = 0.0000160764  calc = 0.544404 s  prep = 0.000020 s  aq = 0.000004 s  total = 0.544428 s  OK (0.87 sigma)
+[openmp double T=1 ] calls=100000000  rep 5/5  result = 0.7854122012  sigma = 0.0000160764  calc = 0.567930 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.567949 s  OK (0.87 sigma)
+  -> Resumo openmp double T=1 calls=100000000 (n=5): calc = 0.555031 +/- 0.008919 s (CV=1.61%) | prep = 0.000016 s | aq = 0.000004 s | total = 0.555051 s | vazao = 180.17 M calls/s [OK]
+[openmp mista  T=1 ] calls=100000000  rep 1/5  result = 0.7854122011  sigma = 0.0000160764  calc = 0.593307 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.593326 s  OK (0.87 sigma)
+[openmp mista  T=1 ] calls=100000000  rep 2/5  result = 0.7854122011  sigma = 0.0000160764  calc = 0.605276 s  prep = 0.000014 s  aq = 0.000004 s  total = 0.605294 s  OK (0.87 sigma)
+[openmp mista  T=1 ] calls=100000000  rep 3/5  result = 0.7854122011  sigma = 0.0000160764  calc = 0.595764 s  prep = 0.000025 s  aq = 0.000006 s  total = 0.595795 s  OK (0.87 sigma)
+[openmp mista  T=1 ] calls=100000000  rep 4/5  result = 0.7854122011  sigma = 0.0000160764  calc = 0.593704 s  prep = 0.000016 s  aq = 0.000004 s  total = 0.593724 s  OK (0.87 sigma)
+[openmp mista  T=1 ] calls=100000000  rep 5/5  result = 0.7854122011  sigma = 0.0000160764  calc = 0.602543 s  prep = 0.000015 s  aq = 0.000004 s  total = 0.602562 s  OK (0.87 sigma)
+  -> Resumo openmp mista  T=1 calls=100000000 (n=5): calc = 0.598119 +/- 0.005454 s (CV=0.91%) | prep = 0.000017 s | aq = 0.000004 s | total = 0.598140 s | vazao = 167.19 M calls/s [OK]
+[openmp double T=1 ] calls=500000000  rep 1/5  result = 0.7854009128  sigma = 0.0000071899  calc = 2.719959 s  prep = 0.000015 s  aq = 0.000004 s  total = 2.719978 s  OK (0.38 sigma)
+[openmp double T=1 ] calls=500000000  rep 2/5  result = 0.7854009128  sigma = 0.0000071899  calc = 2.705252 s  prep = 0.000015 s  aq = 0.000004 s  total = 2.705271 s  OK (0.38 sigma)
+[openmp double T=1 ] calls=500000000  rep 3/5  result = 0.7854009128  sigma = 0.0000071899  calc = 2.816921 s  prep = 0.000015 s  aq = 0.000004 s  total = 2.816940 s  OK (0.38 sigma)
+[openmp double T=1 ] calls=500000000  rep 4/5  result = 0.7854009128  sigma = 0.0000071899  calc = 2.713275 s  prep = 0.000014 s  aq = 0.000004 s  total = 2.713293 s  OK (0.38 sigma)
+[openmp double T=1 ] calls=500000000  rep 5/5  result = 0.7854009128  sigma = 0.0000071899  calc = 2.741906 s  prep = 0.000015 s  aq = 0.000004 s  total = 2.741925 s  OK (0.38 sigma)
+  -> Resumo openmp double T=1 calls=500000000 (n=5): calc = 2.739463 +/- 0.045394 s (CV=1.66%) | prep = 0.000015 s | aq = 0.000004 s | total = 2.739481 s | vazao = 182.52 M calls/s [OK]
+[openmp mista  T=1 ] calls=500000000  rep 1/5  result = 0.7854009128  sigma = 0.0000071899  calc = 2.976175 s  prep = 0.000016 s  aq = 0.000004 s  total = 2.976195 s  OK (0.38 sigma)
+[openmp mista  T=1 ] calls=500000000  rep 2/5  result = 0.7854009128  sigma = 0.0000071899  calc = 3.089811 s  prep = 0.000015 s  aq = 0.000004 s  total = 3.089830 s  OK (0.38 sigma)
+[openmp mista  T=1 ] calls=500000000  rep 3/5  result = 0.7854009128  sigma = 0.0000071899  calc = 2.995482 s  prep = 0.000015 s  aq = 0.000004 s  total = 2.995501 s  OK (0.38 sigma)
+[openmp mista  T=1 ] calls=500000000  rep 4/5  result = 0.7854009128  sigma = 0.0000071899  calc = 3.006786 s  prep = 0.000015 s  aq = 0.000004 s  total = 3.006805 s  OK (0.38 sigma)
+[openmp mista  T=1 ] calls=500000000  rep 5/5  result = 0.7854009128  sigma = 0.0000071899  calc = 2.977402 s  prep = 0.000014 s  aq = 0.000004 s  total = 2.977420 s  OK (0.38 sigma)
+  -> Resumo openmp mista  T=1 calls=500000000 (n=5): calc = 3.009131 +/- 0.046888 s (CV=1.56%) | prep = 0.000015 s | aq = 0.000004 s | total = 3.009150 s | vazao = 166.16 M calls/s [OK]
+[openmp double T=1 ] calls=1000000000 rep 1/5  result = 0.7854034681  sigma = 0.0000050840  calc = 5.448366 s  prep = 0.000017 s  aq = 0.000034 s  total = 5.448417 s  OK (1.04 sigma)
+[openmp double T=1 ] calls=1000000000 rep 2/5  result = 0.7854034681  sigma = 0.0000050840  calc = 5.424810 s  prep = 0.000015 s  aq = 0.000004 s  total = 5.424829 s  OK (1.04 sigma)
+[openmp double T=1 ] calls=1000000000 rep 3/5  result = 0.7854034681  sigma = 0.0000050840  calc = 5.425183 s  prep = 0.000015 s  aq = 0.000004 s  total = 5.425202 s  OK (1.04 sigma)
+[openmp double T=1 ] calls=1000000000 rep 4/5  result = 0.7854034681  sigma = 0.0000050840  calc = 5.423673 s  prep = 0.000015 s  aq = 0.000004 s  total = 5.423692 s  OK (1.04 sigma)
+[openmp double T=1 ] calls=1000000000 rep 5/5  result = 0.7854034681  sigma = 0.0000050840  calc = 5.486318 s  prep = 0.000016 s  aq = 0.000004 s  total = 5.486338 s  OK (1.04 sigma)
+  -> Resumo openmp double T=1 calls=1000000000 (n=5): calc = 5.441670 +/- 0.027010 s (CV=0.50%) | prep = 0.000016 s | aq = 0.000010 s | total = 5.441696 s | vazao = 183.77 M calls/s [OK]
+[openmp mista  T=1 ] calls=1000000000 rep 1/5  result = 0.7854034680  sigma = 0.0000050840  calc = 5.977064 s  prep = 0.000015 s  aq = 0.000004 s  total = 5.977083 s  OK (1.04 sigma)
+[openmp mista  T=1 ] calls=1000000000 rep 2/5  result = 0.7854034680  sigma = 0.0000050840  calc = 5.984279 s  prep = 0.000015 s  aq = 0.000004 s  total = 5.984298 s  OK (1.04 sigma)
+[openmp mista  T=1 ] calls=1000000000 rep 3/5  result = 0.7854034680  sigma = 0.0000050840  calc = 5.976994 s  prep = 0.000017 s  aq = 0.000004 s  total = 5.977015 s  OK (1.04 sigma)
+[openmp mista  T=1 ] calls=1000000000 rep 4/5  result = 0.7854034680  sigma = 0.0000050840  calc = 5.937643 s  prep = 0.000014 s  aq = 0.000004 s  total = 5.937661 s  OK (1.04 sigma)
+[openmp mista  T=1 ] calls=1000000000 rep 5/5  result = 0.7854034680  sigma = 0.0000050840  calc = 5.993378 s  prep = 0.000015 s  aq = 0.000004 s  total = 5.993397 s  OK (1.04 sigma)
+  -> Resumo openmp mista  T=1 calls=1000000000 (n=5): calc = 5.973872 +/- 0.021338 s (CV=0.36%) | prep = 0.000015 s | aq = 0.000004 s | total = 5.973891 s | vazao = 167.40 M calls/s [OK]
+
+--- OpenMP T=4 ---
+[openmp double T=4 ] calls=1000000    rep 1/5  result = 0.7853111530  sigma = 0.0001607748  calc = 0.002605 s  prep = 0.000077 s  aq = 0.000296 s  total = 0.002978 s  OK (0.54 sigma)
+[openmp double T=4 ] calls=1000000    rep 2/5  result = 0.7853111530  sigma = 0.0001607748  calc = 0.001858 s  prep = 0.000077 s  aq = 0.000203 s  total = 0.002138 s  OK (0.54 sigma)
+[openmp double T=4 ] calls=1000000    rep 3/5  result = 0.7853111530  sigma = 0.0001607748  calc = 0.001352 s  prep = 0.000068 s  aq = 0.000200 s  total = 0.001620 s  OK (0.54 sigma)
+[openmp double T=4 ] calls=1000000    rep 4/5  result = 0.7853111530  sigma = 0.0001607748  calc = 0.001683 s  prep = 0.000065 s  aq = 0.000206 s  total = 0.001954 s  OK (0.54 sigma)
+[openmp double T=4 ] calls=1000000    rep 5/5  result = 0.7853111530  sigma = 0.0001607748  calc = 0.001457 s  prep = 0.000069 s  aq = 0.000220 s  total = 0.001746 s  OK (0.54 sigma)
+  -> Resumo openmp double T=4 calls=1000000 (n=5): calc = 0.001791 +/- 0.000496 s (CV=27.68%) | prep = 0.000071 s | aq = 0.000225 s | total = 0.002087 s | vazao = 558.35 M calls/s [OK]
+[openmp mista  T=4 ] calls=1000000    rep 1/5  result = 0.7853111529  sigma = 0.0001607748  calc = 0.001547 s  prep = 0.000115 s  aq = 0.000208 s  total = 0.001870 s  OK (0.54 sigma)
+[openmp mista  T=4 ] calls=1000000    rep 2/5  result = 0.7853111529  sigma = 0.0001607748  calc = 0.001489 s  prep = 0.000074 s  aq = 0.000205 s  total = 0.001768 s  OK (0.54 sigma)
+[openmp mista  T=4 ] calls=1000000    rep 3/5  result = 0.7853111529  sigma = 0.0001607748  calc = 0.001530 s  prep = 0.000106 s  aq = 0.000206 s  total = 0.001842 s  OK (0.54 sigma)
+[openmp mista  T=4 ] calls=1000000    rep 4/5  result = 0.7853111529  sigma = 0.0001607748  calc = 0.001489 s  prep = 0.000067 s  aq = 0.000203 s  total = 0.001759 s  OK (0.54 sigma)
+[openmp mista  T=4 ] calls=1000000    rep 5/5  result = 0.7853111529  sigma = 0.0001607748  calc = 0.001799 s  prep = 0.000067 s  aq = 0.000205 s  total = 0.002071 s  OK (0.54 sigma)
+  -> Resumo openmp mista  T=4 calls=1000000 (n=5): calc = 0.001571 +/- 0.000130 s (CV=8.28%) | prep = 0.000086 s | aq = 0.000205 s | total = 0.001862 s | vazao = 636.62 M calls/s [OK]
+[openmp double T=4 ] calls=10000000   rep 1/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.018065 s  prep = 0.000070 s  aq = 0.000243 s  total = 0.018378 s  OK (1.18 sigma)
+[openmp double T=4 ] calls=10000000   rep 2/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.014142 s  prep = 0.000067 s  aq = 0.000207 s  total = 0.014416 s  OK (1.18 sigma)
+[openmp double T=4 ] calls=10000000   rep 3/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.015090 s  prep = 0.000071 s  aq = 0.000207 s  total = 0.015368 s  OK (1.18 sigma)
+[openmp double T=4 ] calls=10000000   rep 4/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.020804 s  prep = 0.000068 s  aq = 0.000205 s  total = 0.021077 s  OK (1.18 sigma)
+[openmp double T=4 ] calls=10000000   rep 5/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.014015 s  prep = 0.000073 s  aq = 0.000200 s  total = 0.014288 s  OK (1.18 sigma)
+  -> Resumo openmp double T=4 calls=10000000 (n=5): calc = 0.016423 +/- 0.002944 s (CV=17.93%) | prep = 0.000070 s | aq = 0.000212 s | total = 0.016705 s | vazao = 608.89 M calls/s [OK]
+[openmp mista  T=4 ] calls=10000000   rep 1/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.015395 s  prep = 0.000066 s  aq = 0.000206 s  total = 0.015667 s  OK (1.18 sigma)
+[openmp mista  T=4 ] calls=10000000   rep 2/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.020820 s  prep = 0.000251 s  aq = 0.000210 s  total = 0.021281 s  OK (1.18 sigma)
+[openmp mista  T=4 ] calls=10000000   rep 3/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.015876 s  prep = 0.000070 s  aq = 0.000203 s  total = 0.016149 s  OK (1.18 sigma)
+[openmp mista  T=4 ] calls=10000000   rep 4/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.015199 s  prep = 0.000070 s  aq = 0.000218 s  total = 0.015487 s  OK (1.18 sigma)
+[openmp mista  T=4 ] calls=10000000   rep 5/5  result = 0.7853382529  sigma = 0.0000508561  calc = 0.025052 s  prep = 0.000074 s  aq = 0.000207 s  total = 0.025333 s  OK (1.18 sigma)
+  -> Resumo openmp mista  T=4 calls=10000000 (n=5): calc = 0.018468 +/- 0.004351 s (CV=23.56%) | prep = 0.000106 s | aq = 0.000209 s | total = 0.018783 s | vazao = 541.47 M calls/s [OK]
+[openmp double T=4 ] calls=100000000  rep 1/5  result = 0.7853919457  sigma = 0.0000160775  calc = 0.184031 s  prep = 0.000072 s  aq = 0.000201 s  total = 0.184304 s  OK (0.39 sigma)
+[openmp double T=4 ] calls=100000000  rep 2/5  result = 0.7853919457  sigma = 0.0000160775  calc = 0.171628 s  prep = 0.000070 s  aq = 0.000217 s  total = 0.171915 s  OK (0.39 sigma)
+[openmp double T=4 ] calls=100000000  rep 3/5  result = 0.7853919457  sigma = 0.0000160775  calc = 0.164604 s  prep = 0.000076 s  aq = 0.000319 s  total = 0.164999 s  OK (0.39 sigma)
+[openmp double T=4 ] calls=100000000  rep 4/5  result = 0.7853919457  sigma = 0.0000160775  calc = 0.146357 s  prep = 0.000068 s  aq = 0.000210 s  total = 0.146635 s  OK (0.39 sigma)
+[openmp double T=4 ] calls=100000000  rep 5/5  result = 0.7853919457  sigma = 0.0000160775  calc = 0.186553 s  prep = 0.000067 s  aq = 0.000204 s  total = 0.186824 s  OK (0.39 sigma)
+  -> Resumo openmp double T=4 calls=100000000 (n=5): calc = 0.170635 +/- 0.016276 s (CV=9.54%) | prep = 0.000071 s | aq = 0.000230 s | total = 0.170935 s | vazao = 586.05 M calls/s [OK]
+[openmp mista  T=4 ] calls=100000000  rep 1/5  result = 0.7853919456  sigma = 0.0000160775  calc = 0.181584 s  prep = 0.000071 s  aq = 0.000236 s  total = 0.181891 s  OK (0.39 sigma)
+[openmp mista  T=4 ] calls=100000000  rep 2/5  result = 0.7853919456  sigma = 0.0000160775  calc = 0.199933 s  prep = 0.000059 s  aq = 0.000204 s  total = 0.200196 s  OK (0.39 sigma)
+[openmp mista  T=4 ] calls=100000000  rep 3/5  result = 0.7853919456  sigma = 0.0000160775  calc = 0.177367 s  prep = 0.000069 s  aq = 0.000225 s  total = 0.177661 s  OK (0.39 sigma)
+[openmp mista  T=4 ] calls=100000000  rep 4/5  result = 0.7853919456  sigma = 0.0000160775  calc = 0.179252 s  prep = 0.000071 s  aq = 0.000200 s  total = 0.179523 s  OK (0.39 sigma)
+[openmp mista  T=4 ] calls=100000000  rep 5/5  result = 0.7853919456  sigma = 0.0000160775  calc = 0.197148 s  prep = 0.000068 s  aq = 0.000242 s  total = 0.197458 s  OK (0.39 sigma)
+  -> Resumo openmp mista  T=4 calls=100000000 (n=5): calc = 0.187057 +/- 0.010635 s (CV=5.69%) | prep = 0.000068 s | aq = 0.000221 s | total = 0.187346 s | vazao = 534.60 M calls/s [OK]
+[openmp double T=4 ] calls=500000000  rep 1/5  result = 0.7854014923  sigma = 0.0000071902  calc = 0.818454 s  prep = 0.000072 s  aq = 0.000205 s  total = 0.818731 s  OK (0.46 sigma)
+[openmp double T=4 ] calls=500000000  rep 2/5  result = 0.7854014923  sigma = 0.0000071902  calc = 0.860196 s  prep = 0.000071 s  aq = 0.000207 s  total = 0.860474 s  OK (0.46 sigma)
+[openmp double T=4 ] calls=500000000  rep 3/5  result = 0.7854014923  sigma = 0.0000071902  calc = 0.816042 s  prep = 0.000069 s  aq = 0.000230 s  total = 0.816341 s  OK (0.46 sigma)
+[openmp double T=4 ] calls=500000000  rep 4/5  result = 0.7854014923  sigma = 0.0000071902  calc = 0.851756 s  prep = 0.000074 s  aq = 0.000205 s  total = 0.852035 s  OK (0.46 sigma)
+[openmp double T=4 ] calls=500000000  rep 5/5  result = 0.7854014923  sigma = 0.0000071902  calc = 0.821922 s  prep = 0.000066 s  aq = 0.000208 s  total = 0.822196 s  OK (0.46 sigma)
+  -> Resumo openmp double T=4 calls=500000000 (n=5): calc = 0.833674 +/- 0.020682 s (CV=2.48%) | prep = 0.000070 s | aq = 0.000211 s | total = 0.833955 s | vazao = 599.75 M calls/s [OK]
+[openmp mista  T=4 ] calls=500000000  rep 1/5  result = 0.7854014922  sigma = 0.0000071902  calc = 0.861870 s  prep = 0.000075 s  aq = 0.000206 s  total = 0.862151 s  OK (0.46 sigma)
+[openmp mista  T=4 ] calls=500000000  rep 2/5  result = 0.7854014922  sigma = 0.0000071902  calc = 0.896064 s  prep = 0.000080 s  aq = 0.000221 s  total = 0.896365 s  OK (0.46 sigma)
+[openmp mista  T=4 ] calls=500000000  rep 3/5  result = 0.7854014922  sigma = 0.0000071902  calc = 0.885219 s  prep = 0.000079 s  aq = 0.000209 s  total = 0.885507 s  OK (0.46 sigma)
+[openmp mista  T=4 ] calls=500000000  rep 4/5  result = 0.7854014922  sigma = 0.0000071902  calc = 0.970409 s  prep = 0.000078 s  aq = 0.000290 s  total = 0.970777 s  OK (0.46 sigma)
+[openmp mista  T=4 ] calls=500000000  rep 5/5  result = 0.7854014922  sigma = 0.0000071902  calc = 0.941742 s  prep = 0.000073 s  aq = 0.000201 s  total = 0.942016 s  OK (0.46 sigma)
+  -> Resumo openmp mista  T=4 calls=500000000 (n=5): calc = 0.911061 +/- 0.044091 s (CV=4.84%) | prep = 0.000077 s | aq = 0.000225 s | total = 0.911363 s | vazao = 548.81 M calls/s [OK]
+[openmp double T=4 ] calls=1000000000 rep 1/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.679233 s  prep = 0.000073 s  aq = 0.000219 s  total = 1.679525 s  OK (1.28 sigma)
+[openmp double T=4 ] calls=1000000000 rep 2/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.625151 s  prep = 0.000067 s  aq = 0.000209 s  total = 1.625427 s  OK (1.28 sigma)
+[openmp double T=4 ] calls=1000000000 rep 3/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.571010 s  prep = 0.000070 s  aq = 0.000204 s  total = 1.571284 s  OK (1.28 sigma)
+[openmp double T=4 ] calls=1000000000 rep 4/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.654343 s  prep = 0.000085 s  aq = 0.000209 s  total = 1.654637 s  OK (1.28 sigma)
+[openmp double T=4 ] calls=1000000000 rep 5/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.651128 s  prep = 0.000068 s  aq = 0.000237 s  total = 1.651433 s  OK (1.28 sigma)
+  -> Resumo openmp double T=4 calls=1000000000 (n=5): calc = 1.636173 +/- 0.041157 s (CV=2.52%) | prep = 0.000073 s | aq = 0.000216 s | total = 1.636461 s | vazao = 611.18 M calls/s [OK]
+[openmp mista  T=4 ] calls=1000000000 rep 1/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.698174 s  prep = 0.000072 s  aq = 0.000206 s  total = 1.698452 s  OK (1.28 sigma)
+[openmp mista  T=4 ] calls=1000000000 rep 2/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.748025 s  prep = 0.000074 s  aq = 0.000227 s  total = 1.748326 s  OK (1.28 sigma)
+[openmp mista  T=4 ] calls=1000000000 rep 3/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.750771 s  prep = 0.000069 s  aq = 0.000245 s  total = 1.751085 s  OK (1.28 sigma)
+[openmp mista  T=4 ] calls=1000000000 rep 4/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.750391 s  prep = 0.000080 s  aq = 0.000208 s  total = 1.750679 s  OK (1.28 sigma)
+[openmp mista  T=4 ] calls=1000000000 rep 5/5  result = 0.7854046866  sigma = 0.0000050842  calc = 1.766409 s  prep = 0.000066 s  aq = 0.000238 s  total = 1.766713 s  OK (1.28 sigma)
+  -> Resumo openmp mista  T=4 calls=1000000000 (n=5): calc = 1.742754 +/- 0.025968 s (CV=1.49%) | prep = 0.000072 s | aq = 0.000225 s | total = 1.743051 s | vazao = 573.80 M calls/s [OK]
+
+--- OpenMP T=8 ---
+[openmp double T=8 ] calls=1000000    rep 1/5  result = 0.7853595901  sigma = 0.0001608319  calc = 0.001376 s  prep = 0.000241 s  aq = 0.000467 s  total = 0.002084 s  OK (0.24 sigma)
+[openmp double T=8 ] calls=1000000    rep 2/5  result = 0.7853595901  sigma = 0.0001608319  calc = 0.001375 s  prep = 0.000236 s  aq = 0.000522 s  total = 0.002133 s  OK (0.24 sigma)
+[openmp double T=8 ] calls=1000000    rep 3/5  result = 0.7853595901  sigma = 0.0001608319  calc = 0.001327 s  prep = 0.000311 s  aq = 0.000450 s  total = 0.002088 s  OK (0.24 sigma)
+[openmp double T=8 ] calls=1000000    rep 4/5  result = 0.7853595901  sigma = 0.0001608319  calc = 0.001356 s  prep = 0.000302 s  aq = 0.000463 s  total = 0.002121 s  OK (0.24 sigma)
+[openmp double T=8 ] calls=1000000    rep 5/5  result = 0.7853595901  sigma = 0.0001608319  calc = 0.001445 s  prep = 0.000292 s  aq = 0.000431 s  total = 0.002168 s  OK (0.24 sigma)
+  -> Resumo openmp double T=8 calls=1000000 (n=5): calc = 0.001376 +/- 0.000043 s (CV=3.16%) | prep = 0.000276 s | aq = 0.000467 s | total = 0.002119 s | vazao = 726.85 M calls/s [OK]
+[openmp mista  T=8 ] calls=1000000    rep 1/5  result = 0.7853595900  sigma = 0.0001608319  calc = 0.001679 s  prep = 0.000244 s  aq = 0.000462 s  total = 0.002385 s  OK (0.24 sigma)
+[openmp mista  T=8 ] calls=1000000    rep 2/5  result = 0.7853595900  sigma = 0.0001608319  calc = 0.001463 s  prep = 0.000257 s  aq = 0.000479 s  total = 0.002199 s  OK (0.24 sigma)
+[openmp mista  T=8 ] calls=1000000    rep 3/5  result = 0.7853595900  sigma = 0.0001608319  calc = 0.001436 s  prep = 0.000309 s  aq = 0.000479 s  total = 0.002224 s  OK (0.24 sigma)
+[openmp mista  T=8 ] calls=1000000    rep 4/5  result = 0.7853595900  sigma = 0.0001608319  calc = 0.001535 s  prep = 0.000243 s  aq = 0.000453 s  total = 0.002231 s  OK (0.24 sigma)
+[openmp mista  T=8 ] calls=1000000    rep 5/5  result = 0.7853595900  sigma = 0.0001608319  calc = 0.001522 s  prep = 0.000284 s  aq = 0.000437 s  total = 0.002243 s  OK (0.24 sigma)
+  -> Resumo openmp mista  T=8 calls=1000000 (n=5): calc = 0.001527 +/- 0.000094 s (CV=6.18%) | prep = 0.000267 s | aq = 0.000462 s | total = 0.002256 s | vazao = 654.88 M calls/s [OK]
+[openmp double T=8 ] calls=10000000   rep 1/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.012948 s  prep = 0.000285 s  aq = 0.000463 s  total = 0.013696 s  OK (0.16 sigma)
+[openmp double T=8 ] calls=10000000   rep 2/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.013238 s  prep = 0.000239 s  aq = 0.000484 s  total = 0.013961 s  OK (0.16 sigma)
+[openmp double T=8 ] calls=10000000   rep 3/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.012895 s  prep = 0.000236 s  aq = 0.000478 s  total = 0.013609 s  OK (0.16 sigma)
+[openmp double T=8 ] calls=10000000   rep 4/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.012981 s  prep = 0.000284 s  aq = 0.000453 s  total = 0.013718 s  OK (0.16 sigma)
+[openmp double T=8 ] calls=10000000   rep 5/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.015993 s  prep = 0.000350 s  aq = 0.000556 s  total = 0.016899 s  OK (0.16 sigma)
+  -> Resumo openmp double T=8 calls=10000000 (n=5): calc = 0.013611 +/- 0.001338 s (CV=9.83%) | prep = 0.000279 s | aq = 0.000487 s | total = 0.014377 s | vazao = 734.70 M calls/s [OK]
+[openmp mista  T=8 ] calls=10000000   rep 1/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.014249 s  prep = 0.000263 s  aq = 0.000482 s  total = 0.014994 s  OK (0.16 sigma)
+[openmp mista  T=8 ] calls=10000000   rep 2/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.015203 s  prep = 0.000264 s  aq = 0.000520 s  total = 0.015987 s  OK (0.16 sigma)
+[openmp mista  T=8 ] calls=10000000   rep 3/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.014097 s  prep = 0.000288 s  aq = 0.000598 s  total = 0.014983 s  OK (0.16 sigma)
+[openmp mista  T=8 ] calls=10000000   rep 4/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.015600 s  prep = 0.000275 s  aq = 0.000570 s  total = 0.016445 s  OK (0.16 sigma)
+[openmp mista  T=8 ] calls=10000000   rep 5/5  result = 0.7853899684  sigma = 0.0000508545  calc = 0.014872 s  prep = 0.000276 s  aq = 0.000643 s  total = 0.015791 s  OK (0.16 sigma)
+  -> Resumo openmp mista  T=8 calls=10000000 (n=5): calc = 0.014804 +/- 0.000634 s (CV=4.28%) | prep = 0.000273 s | aq = 0.000563 s | total = 0.015640 s | vazao = 675.48 M calls/s [OK]
+[openmp double T=8 ] calls=100000000  rep 1/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.119528 s  prep = 0.000231 s  aq = 0.000546 s  total = 0.120305 s  OK (1.76 sigma)
+[openmp double T=8 ] calls=100000000  rep 2/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.124295 s  prep = 0.000263 s  aq = 0.000448 s  total = 0.125006 s  OK (1.76 sigma)
+[openmp double T=8 ] calls=100000000  rep 3/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.125138 s  prep = 0.000278 s  aq = 0.000486 s  total = 0.125902 s  OK (1.76 sigma)
+[openmp double T=8 ] calls=100000000  rep 4/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.108714 s  prep = 0.000362 s  aq = 0.000574 s  total = 0.109650 s  OK (1.76 sigma)
+[openmp double T=8 ] calls=100000000  rep 5/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.115638 s  prep = 0.000213 s  aq = 0.000452 s  total = 0.116303 s  OK (1.76 sigma)
+  -> Resumo openmp double T=8 calls=100000000 (n=5): calc = 0.118663 +/- 0.006755 s (CV=5.69%) | prep = 0.000269 s | aq = 0.000501 s | total = 0.119433 s | vazao = 842.73 M calls/s [OK]
+[openmp mista  T=8 ] calls=100000000  rep 1/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.118240 s  prep = 0.000258 s  aq = 0.000459 s  total = 0.118957 s  OK (1.76 sigma)
+[openmp mista  T=8 ] calls=100000000  rep 2/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.124359 s  prep = 0.000315 s  aq = 0.000437 s  total = 0.125111 s  OK (1.76 sigma)
+[openmp mista  T=8 ] calls=100000000  rep 3/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.124462 s  prep = 0.000254 s  aq = 0.000439 s  total = 0.125155 s  OK (1.76 sigma)
+[openmp mista  T=8 ] calls=100000000  rep 4/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.127656 s  prep = 0.000329 s  aq = 0.000477 s  total = 0.128462 s  OK (1.76 sigma)
+[openmp mista  T=8 ] calls=100000000  rep 5/5  result = 0.7854264406  sigma = 0.0000160767  calc = 0.127535 s  prep = 0.000238 s  aq = 0.000453 s  total = 0.128226 s  OK (1.76 sigma)
+  -> Resumo openmp mista  T=8 calls=100000000 (n=5): calc = 0.124450 +/- 0.003820 s (CV=3.07%) | prep = 0.000279 s | aq = 0.000453 s | total = 0.125182 s | vazao = 803.53 M calls/s [OK]
+[openmp double T=8 ] calls=500000000  rep 1/5  result = 0.7853945868  sigma = 0.0000071903  calc = 0.564359 s  prep = 0.000251 s  aq = 0.000727 s  total = 0.565337 s  OK (0.50 sigma)
+[openmp double T=8 ] calls=500000000  rep 2/5  result = 0.7853945868  sigma = 0.0000071903  calc = 0.527562 s  prep = 0.000218 s  aq = 0.000520 s  total = 0.528300 s  OK (0.50 sigma)
+[openmp double T=8 ] calls=500000000  rep 3/5  result = 0.7853945868  sigma = 0.0000071903  calc = 0.524236 s  prep = 0.000217 s  aq = 0.000429 s  total = 0.524882 s  OK (0.50 sigma)
+[openmp double T=8 ] calls=500000000  rep 4/5  result = 0.7853945868  sigma = 0.0000071903  calc = 0.526765 s  prep = 0.000257 s  aq = 0.000533 s  total = 0.527555 s  OK (0.50 sigma)
+[openmp double T=8 ] calls=500000000  rep 5/5  result = 0.7853945868  sigma = 0.0000071903  calc = 0.529623 s  prep = 0.000307 s  aq = 0.000457 s  total = 0.530387 s  OK (0.50 sigma)
+  -> Resumo openmp double T=8 calls=500000000 (n=5): calc = 0.534509 +/- 0.016798 s (CV=3.14%) | prep = 0.000250 s | aq = 0.000533 s | total = 0.535292 s | vazao = 935.44 M calls/s [OK]
+[openmp mista  T=8 ] calls=500000000  rep 1/5  result = 0.7853945867  sigma = 0.0000071903  calc = 0.568359 s  prep = 0.000254 s  aq = 0.000527 s  total = 0.569140 s  OK (0.50 sigma)
+[openmp mista  T=8 ] calls=500000000  rep 2/5  result = 0.7853945867  sigma = 0.0000071903  calc = 0.581698 s  prep = 0.000200 s  aq = 0.000490 s  total = 0.582388 s  OK (0.50 sigma)
+[openmp mista  T=8 ] calls=500000000  rep 3/5  result = 0.7853945867  sigma = 0.0000071903  calc = 0.604937 s  prep = 0.000247 s  aq = 0.000455 s  total = 0.605639 s  OK (0.50 sigma)
+[openmp mista  T=8 ] calls=500000000  rep 4/5  result = 0.7853945867  sigma = 0.0000071903  calc = 0.594679 s  prep = 0.000264 s  aq = 0.000445 s  total = 0.595388 s  OK (0.50 sigma)
+[openmp mista  T=8 ] calls=500000000  rep 5/5  result = 0.7853945867  sigma = 0.0000071903  calc = 0.599366 s  prep = 0.000305 s  aq = 0.000505 s  total = 0.600176 s  OK (0.50 sigma)
+  -> Resumo openmp mista  T=8 calls=500000000 (n=5): calc = 0.589808 +/- 0.014746 s (CV=2.50%) | prep = 0.000254 s | aq = 0.000484 s | total = 0.590546 s | vazao = 847.73 M calls/s [OK]
+[openmp double T=8 ] calls=1000000000 rep 1/5  result = 0.7854021701  sigma = 0.0000050842  calc = 1.046014 s  prep = 0.000241 s  aq = 0.000465 s  total = 1.046720 s  OK (0.79 sigma)
+[openmp double T=8 ] calls=1000000000 rep 2/5  result = 0.7854021701  sigma = 0.0000050842  calc = 1.013571 s  prep = 0.000253 s  aq = 0.000458 s  total = 1.014282 s  OK (0.79 sigma)
+[openmp double T=8 ] calls=1000000000 rep 3/5  result = 0.7854021701  sigma = 0.0000050842  calc = 1.025662 s  prep = 0.000279 s  aq = 0.000524 s  total = 1.026465 s  OK (0.79 sigma)
+[openmp double T=8 ] calls=1000000000 rep 4/5  result = 0.7854021701  sigma = 0.0000050842  calc = 1.111382 s  prep = 0.000242 s  aq = 0.000517 s  total = 1.112141 s  OK (0.79 sigma)
+[openmp double T=8 ] calls=1000000000 rep 5/5  result = 0.7854021701  sigma = 0.0000050842  calc = 1.060574 s  prep = 0.000262 s  aq = 0.000472 s  total = 1.061308 s  OK (0.79 sigma)
+  -> Resumo openmp double T=8 calls=1000000000 (n=5): calc = 1.051441 +/- 0.038094 s (CV=3.62%) | prep = 0.000255 s | aq = 0.000487 s | total = 1.052183 s | vazao = 951.08 M calls/s [OK]
+[openmp mista  T=8 ] calls=1000000000 rep 1/5  result = 0.7854021700  sigma = 0.0000050842  calc = 1.134152 s  prep = 0.000257 s  aq = 0.000433 s  total = 1.134842 s  OK (0.79 sigma)
+[openmp mista  T=8 ] calls=1000000000 rep 2/5  result = 0.7854021700  sigma = 0.0000050842  calc = 1.250155 s  prep = 0.000297 s  aq = 0.000452 s  total = 1.250904 s  OK (0.79 sigma)
+[openmp mista  T=8 ] calls=1000000000 rep 3/5  result = 0.7854021700  sigma = 0.0000050842  calc = 1.222474 s  prep = 0.000260 s  aq = 0.000463 s  total = 1.223197 s  OK (0.79 sigma)
+[openmp mista  T=8 ] calls=1000000000 rep 4/5  result = 0.7854021700  sigma = 0.0000050842  calc = 1.160150 s  prep = 0.000285 s  aq = 0.000472 s  total = 1.160907 s  OK (0.79 sigma)
+[openmp mista  T=8 ] calls=1000000000 rep 5/5  result = 0.7854021700  sigma = 0.0000050842  calc = 1.099275 s  prep = 0.000232 s  aq = 0.000522 s  total = 1.100029 s  OK (0.79 sigma)
+  -> Resumo openmp mista  T=8 calls=1000000000 (n=5): calc = 1.173241 +/- 0.062269 s (CV=5.31%) | prep = 0.000266 s | aq = 0.000468 s | total = 1.173976 s | vazao = 852.34 M calls/s [OK]
+
+--- OpenMP T=12 ---
+[openmp double T=12] calls=1000000    rep 1/5  result = 0.7853760102  sigma = 0.0001607611  calc = 0.001400 s  prep = 0.000493 s  aq = 0.006197 s  total = 0.008090 s  OK (0.14 sigma)
+[openmp double T=12] calls=1000000    rep 2/5  result = 0.7853760102  sigma = 0.0001607611  calc = 0.004470 s  prep = 0.003001 s  aq = 0.006185 s  total = 0.013656 s  OK (0.14 sigma)
+[openmp double T=12] calls=1000000    rep 3/5  result = 0.7853760102  sigma = 0.0001607611  calc = 0.004148 s  prep = 0.002490 s  aq = 0.006695 s  total = 0.013333 s  OK (0.14 sigma)
+[openmp double T=12] calls=1000000    rep 4/5  result = 0.7853760102  sigma = 0.0001607611  calc = 0.001117 s  prep = 0.000490 s  aq = 0.006489 s  total = 0.008096 s  OK (0.14 sigma)
+[openmp double T=12] calls=1000000    rep 5/5  result = 0.7853760102  sigma = 0.0001607611  calc = 0.000965 s  prep = 0.001455 s  aq = 0.002865 s  total = 0.005285 s  OK (0.14 sigma)
+  -> Resumo openmp double T=12 calls=1000000 (n=5): calc = 0.002420 +/- 0.001735 s (CV=71.70%) | prep = 0.001586 s | aq = 0.005686 s | total = 0.009692 s | vazao = 413.22 M calls/s [OK]
+[openmp mista  T=12] calls=1000000    rep 1/5  result = 0.7853760101  sigma = 0.0001607611  calc = 0.003150 s  prep = 0.003000 s  aq = 0.006921 s  total = 0.013071 s  OK (0.14 sigma)
+[openmp mista  T=12] calls=1000000    rep 2/5  result = 0.7853760101  sigma = 0.0001607611  calc = 0.001129 s  prep = 0.001192 s  aq = 0.004873 s  total = 0.007194 s  OK (0.14 sigma)
+[openmp mista  T=12] calls=1000000    rep 3/5  result = 0.7853760101  sigma = 0.0001607611  calc = 0.001403 s  prep = 0.002756 s  aq = 0.003833 s  total = 0.007992 s  OK (0.14 sigma)
+[openmp mista  T=12] calls=1000000    rep 4/5  result = 0.7853760101  sigma = 0.0001607611  calc = 0.001221 s  prep = 0.001380 s  aq = 0.004587 s  total = 0.007188 s  OK (0.14 sigma)
+[openmp mista  T=12] calls=1000000    rep 5/5  result = 0.7853760101  sigma = 0.0001607611  calc = 0.002501 s  prep = 0.002854 s  aq = 0.001882 s  total = 0.007237 s  OK (0.14 sigma)
+  -> Resumo openmp mista  T=12 calls=1000000 (n=5): calc = 0.001881 +/- 0.000898 s (CV=47.74%) | prep = 0.002236 s | aq = 0.004419 s | total = 0.008536 s | vazao = 531.69 M calls/s [OK]
+[openmp double T=12] calls=10000000   rep 1/5  result = 0.7854059096  sigma = 0.0000508497  calc = 0.009101 s  prep = 0.001449 s  aq = 0.005685 s  total = 0.016235 s  OK (0.15 sigma)
+[openmp double T=12] calls=10000000   rep 2/5  result = 0.7854059096  sigma = 0.0000508497  calc = 0.011366 s  prep = 0.003097 s  aq = 0.005360 s  total = 0.019823 s  OK (0.15 sigma)
+[openmp double T=12] calls=10000000   rep 3/5  result = 0.7854059096  sigma = 0.0000508497  calc = 0.009240 s  prep = 0.002976 s  aq = 0.005463 s  total = 0.017679 s  OK (0.15 sigma)
+[openmp double T=12] calls=10000000   rep 4/5  result = 0.7854059096  sigma = 0.0000508497  calc = 0.011285 s  prep = 0.000641 s  aq = 0.003097 s  total = 0.015023 s  OK (0.15 sigma)
+[openmp double T=12] calls=10000000   rep 5/5  result = 0.7854059096  sigma = 0.0000508497  calc = 0.009166 s  prep = 0.001586 s  aq = 0.005163 s  total = 0.015915 s  OK (0.15 sigma)
+  -> Resumo openmp double T=12 calls=10000000 (n=5): calc = 0.010032 +/- 0.001183 s (CV=11.79%) | prep = 0.001950 s | aq = 0.004954 s | total = 0.016935 s | vazao = 996.85 M calls/s [OK]
+[openmp mista  T=12] calls=10000000   rep 1/5  result = 0.7854059095  sigma = 0.0000508497  calc = 0.015839 s  prep = 0.002903 s  aq = 0.005167 s  total = 0.023909 s  OK (0.15 sigma)
+[openmp mista  T=12] calls=10000000   rep 2/5  result = 0.7854059095  sigma = 0.0000508497  calc = 0.011502 s  prep = 0.000310 s  aq = 0.004663 s  total = 0.016475 s  OK (0.15 sigma)
+[openmp mista  T=12] calls=10000000   rep 3/5  result = 0.7854059095  sigma = 0.0000508497  calc = 0.010983 s  prep = 0.001281 s  aq = 0.006946 s  total = 0.019210 s  OK (0.15 sigma)
+[openmp mista  T=12] calls=10000000   rep 4/5  result = 0.7854059095  sigma = 0.0000508497  calc = 0.013144 s  prep = 0.002999 s  aq = 0.006063 s  total = 0.022206 s  OK (0.15 sigma)
+[openmp mista  T=12] calls=10000000   rep 5/5  result = 0.7854059095  sigma = 0.0000508497  calc = 0.010047 s  prep = 0.000473 s  aq = 0.006702 s  total = 0.017222 s  OK (0.15 sigma)
+  -> Resumo openmp mista  T=12 calls=10000000 (n=5): calc = 0.012303 +/- 0.002274 s (CV=18.48%) | prep = 0.001593 s | aq = 0.005908 s | total = 0.019804 s | vazao = 812.81 M calls/s [OK]
+[openmp double T=12] calls=100000000  rep 1/5  result = 0.7853809179  sigma = 0.0000160776  calc = 0.107728 s  prep = 0.003341 s  aq = 0.006725 s  total = 0.117794 s  OK (1.07 sigma)
+[openmp double T=12] calls=100000000  rep 2/5  result = 0.7853809179  sigma = 0.0000160776  calc = 0.113293 s  prep = 0.003074 s  aq = 0.005489 s  total = 0.121856 s  OK (1.07 sigma)
+[openmp double T=12] calls=100000000  rep 3/5  result = 0.7853809179  sigma = 0.0000160776  calc = 0.087993 s  prep = 0.001437 s  aq = 0.002176 s  total = 0.091606 s  OK (1.07 sigma)
+[openmp double T=12] calls=100000000  rep 4/5  result = 0.7853809179  sigma = 0.0000160776  calc = 0.088692 s  prep = 0.000547 s  aq = 0.004950 s  total = 0.094189 s  OK (1.07 sigma)
+[openmp double T=12] calls=100000000  rep 5/5  result = 0.7853809179  sigma = 0.0000160776  calc = 0.096461 s  prep = 0.000686 s  aq = 0.005262 s  total = 0.102409 s  OK (1.07 sigma)
+  -> Resumo openmp double T=12 calls=100000000 (n=5): calc = 0.098833 +/- 0.011338 s (CV=11.47%) | prep = 0.001817 s | aq = 0.004920 s | total = 0.105571 s | vazao = 1011.80 M calls/s [OK]
+[openmp mista  T=12] calls=100000000  rep 1/5  result = 0.7853809178  sigma = 0.0000160776  calc = 0.099700 s  prep = 0.000475 s  aq = 0.001690 s  total = 0.101865 s  OK (1.07 sigma)
+[openmp mista  T=12] calls=100000000  rep 2/5  result = 0.7853809178  sigma = 0.0000160776  calc = 0.096304 s  prep = 0.001159 s  aq = 0.005780 s  total = 0.103243 s  OK (1.07 sigma)
+[openmp mista  T=12] calls=100000000  rep 3/5  result = 0.7853809178  sigma = 0.0000160776  calc = 0.097534 s  prep = 0.002440 s  aq = 0.004220 s  total = 0.104194 s  OK (1.07 sigma)
+[openmp mista  T=12] calls=100000000  rep 4/5  result = 0.7853809178  sigma = 0.0000160776  calc = 0.097747 s  prep = 0.000505 s  aq = 0.006284 s  total = 0.104536 s  OK (1.07 sigma)
+[openmp mista  T=12] calls=100000000  rep 5/5  result = 0.7853809178  sigma = 0.0000160776  calc = 0.096156 s  prep = 0.000483 s  aq = 0.005218 s  total = 0.101857 s  OK (1.07 sigma)
+  -> Resumo openmp mista  T=12 calls=100000000 (n=5): calc = 0.097488 +/- 0.001426 s (CV=1.46%) | prep = 0.001012 s | aq = 0.004638 s | total = 0.103139 s | vazao = 1025.77 M calls/s [OK]
+[openmp double T=12] calls=500000000  rep 1/5  result = 0.7853832322  sigma = 0.0000071901  calc = 0.475541 s  prep = 0.002994 s  aq = 0.005766 s  total = 0.484301 s  OK (2.08 sigma)
+[openmp double T=12] calls=500000000  rep 2/5  result = 0.7853832322  sigma = 0.0000071901  calc = 0.449750 s  prep = 0.002315 s  aq = 0.005350 s  total = 0.457415 s  OK (2.08 sigma)
+[openmp double T=12] calls=500000000  rep 3/5  result = 0.7853832322  sigma = 0.0000071901  calc = 0.445127 s  prep = 0.003215 s  aq = 0.006780 s  total = 0.455122 s  OK (2.08 sigma)
+[openmp double T=12] calls=500000000  rep 4/5  result = 0.7853832322  sigma = 0.0000071901  calc = 0.442276 s  prep = 0.000491 s  aq = 0.003728 s  total = 0.446495 s  OK (2.08 sigma)
+[openmp double T=12] calls=500000000  rep 5/5  result = 0.7853832322  sigma = 0.0000071901  calc = 0.448505 s  prep = 0.001905 s  aq = 0.003935 s  total = 0.454345 s  OK (2.08 sigma)
+  -> Resumo openmp double T=12 calls=500000000 (n=5): calc = 0.452240 +/- 0.013351 s (CV=2.95%) | prep = 0.002184 s | aq = 0.005112 s | total = 0.459536 s | vazao = 1105.61 M calls/s [OK]
+[openmp mista  T=12] calls=500000000  rep 1/5  result = 0.7853832321  sigma = 0.0000071901  calc = 0.480909 s  prep = 0.000524 s  aq = 0.005032 s  total = 0.486465 s  OK (2.08 sigma)
+[openmp mista  T=12] calls=500000000  rep 2/5  result = 0.7853832321  sigma = 0.0000071901  calc = 0.480192 s  prep = 0.001527 s  aq = 0.004737 s  total = 0.486456 s  OK (2.08 sigma)
+[openmp mista  T=12] calls=500000000  rep 3/5  result = 0.7853832321  sigma = 0.0000071901  calc = 0.483642 s  prep = 0.003028 s  aq = 0.005775 s  total = 0.492445 s  OK (2.08 sigma)
+[openmp mista  T=12] calls=500000000  rep 4/5  result = 0.7853832321  sigma = 0.0000071901  calc = 0.542598 s  prep = 0.002819 s  aq = 0.003627 s  total = 0.549044 s  OK (2.08 sigma)
+[openmp mista  T=12] calls=500000000  rep 5/5  result = 0.7853832321  sigma = 0.0000071901  calc = 0.482999 s  prep = 0.001672 s  aq = 0.003191 s  total = 0.487862 s  OK (2.08 sigma)
+  -> Resumo openmp mista  T=12 calls=500000000 (n=5): calc = 0.494068 +/- 0.027167 s (CV=5.50%) | prep = 0.001914 s | aq = 0.004472 s | total = 0.500454 s | vazao = 1012.01 M calls/s [OK]
+[openmp double T=12] calls=1000000000 rep 1/5  result = 0.7853968663  sigma = 0.0000050842  calc = 0.892419 s  prep = 0.000347 s  aq = 0.003430 s  total = 0.896196 s  OK (0.26 sigma)
+[openmp double T=12] calls=1000000000 rep 2/5  result = 0.7853968663  sigma = 0.0000050842  calc = 0.874035 s  prep = 0.002730 s  aq = 0.004455 s  total = 0.881220 s  OK (0.26 sigma)
+[openmp double T=12] calls=1000000000 rep 3/5  result = 0.7853968663  sigma = 0.0000050842  calc = 0.949674 s  prep = 0.002172 s  aq = 0.004552 s  total = 0.956398 s  OK (0.26 sigma)
+[openmp double T=12] calls=1000000000 rep 4/5  result = 0.7853968663  sigma = 0.0000050842  calc = 0.951421 s  prep = 0.004314 s  aq = 0.006075 s  total = 0.961810 s  OK (0.26 sigma)
+[openmp double T=12] calls=1000000000 rep 5/5  result = 0.7853968663  sigma = 0.0000050842  calc = 1.113169 s  prep = 0.001494 s  aq = 0.001687 s  total = 1.116350 s  OK (0.26 sigma)
+  -> Resumo openmp double T=12 calls=1000000000 (n=5): calc = 0.956144 +/- 0.094239 s (CV=9.86%) | prep = 0.002211 s | aq = 0.004040 s | total = 0.962395 s | vazao = 1045.87 M calls/s [OK]
+[openmp mista  T=12] calls=1000000000 rep 1/5  result = 0.7853968662  sigma = 0.0000050842  calc = 0.988387 s  prep = 0.000367 s  aq = 0.001780 s  total = 0.990534 s  OK (0.26 sigma)
+[openmp mista  T=12] calls=1000000000 rep 2/5  result = 0.7853968662  sigma = 0.0000050842  calc = 0.980380 s  prep = 0.003024 s  aq = 0.005357 s  total = 0.988761 s  OK (0.26 sigma)
+[openmp mista  T=12] calls=1000000000 rep 3/5  result = 0.7853968662  sigma = 0.0000050842  calc = 0.953279 s  prep = 0.001652 s  aq = 0.005463 s  total = 0.960394 s  OK (0.26 sigma)
+[openmp mista  T=12] calls=1000000000 rep 4/5  result = 0.7853968662  sigma = 0.0000050842  calc = 0.953727 s  prep = 0.001920 s  aq = 0.001752 s  total = 0.957399 s  OK (0.26 sigma)
+[openmp mista  T=12] calls=1000000000 rep 5/5  result = 0.7853968662  sigma = 0.0000050842  calc = 0.955994 s  prep = 0.002627 s  aq = 0.006224 s  total = 0.964845 s  OK (0.26 sigma)
+  -> Resumo openmp mista  T=12 calls=1000000000 (n=5): calc = 0.966353 +/- 0.016733 s (CV=1.73%) | prep = 0.001918 s | aq = 0.004115 s | total = 0.972387 s | vazao = 1034.82 M calls/s [OK]
+
+================================================================================
+Serial e MPI (seminario-monte-carlo-mpi @ 1ba49ce)
+================================================================================
+Compilando serial: gcc -O2 serial/serial.c -o serial -lgsl -lgslcblas -lm  (cópia com calls por argumento)
+Compilando MPI   : mpicc -O2 -Wall -Wextra mpi/monte_carlo_mpi.c -o monte_carlo_mpi -lgsl -lgslcblas -lm
+
+--- Serial ---
+[serial P=1] calls=1000000    rep 1/5  result = 0.785488  sigma = 0.000161  tempo = 0.008829 s  OK (0.56 sigma)
+[serial P=1] calls=1000000    rep 2/5  result = 0.785488  sigma = 0.000161  tempo = 0.009075 s  OK (0.56 sigma)
+[serial P=1] calls=1000000    rep 3/5  result = 0.785488  sigma = 0.000161  tempo = 0.008989 s  OK (0.56 sigma)
+[serial P=1] calls=1000000    rep 4/5  result = 0.785488  sigma = 0.000161  tempo = 0.008936 s  OK (0.56 sigma)
+[serial P=1] calls=1000000    rep 5/5  result = 0.785488  sigma = 0.000161  tempo = 0.008828 s  OK (0.56 sigma)
+  -> Resumo serial P=1 calls=1000000 (n=5): 0.008931 +/- 0.000106 s (CV=1.19%) | vazao = 111.965 M calls/s [OK]
+[serial P=1] calls=10000000   rep 1/5  result = 0.785403  sigma = 0.000051  tempo = 0.088961 s  OK (0.09 sigma)
+[serial P=1] calls=10000000   rep 2/5  result = 0.785403  sigma = 0.000051  tempo = 0.095560 s  OK (0.09 sigma)
+[serial P=1] calls=10000000   rep 3/5  result = 0.785403  sigma = 0.000051  tempo = 0.088833 s  OK (0.09 sigma)
+[serial P=1] calls=10000000   rep 4/5  result = 0.785403  sigma = 0.000051  tempo = 0.088014 s  OK (0.09 sigma)
+[serial P=1] calls=10000000   rep 5/5  result = 0.785403  sigma = 0.000051  tempo = 0.100308 s  OK (0.09 sigma)
+  -> Resumo serial P=1 calls=10000000 (n=5): 0.092335 +/- 0.005392 s (CV=5.84%) | vazao = 108.301 M calls/s [OK]
+[serial P=1] calls=100000000  rep 1/5  result = 0.785382  sigma = 0.000016  tempo = 0.880970 s  OK (1.01 sigma)
+[serial P=1] calls=100000000  rep 2/5  result = 0.785382  sigma = 0.000016  tempo = 0.877628 s  OK (1.01 sigma)
+[serial P=1] calls=100000000  rep 3/5  result = 0.785382  sigma = 0.000016  tempo = 0.876085 s  OK (1.01 sigma)
+[serial P=1] calls=100000000  rep 4/5  result = 0.785382  sigma = 0.000016  tempo = 0.888578 s  OK (1.01 sigma)
+[serial P=1] calls=100000000  rep 5/5  result = 0.785382  sigma = 0.000016  tempo = 0.876572 s  OK (1.01 sigma)
+  -> Resumo serial P=1 calls=100000000 (n=5): 0.879967 +/- 0.005177 s (CV=0.59%) | vazao = 113.641 M calls/s [OK]
+[serial P=1] calls=500000000  rep 1/5  result = 0.785388  sigma = 0.000007  tempo = 4.397668 s  OK (1.45 sigma)
+[serial P=1] calls=500000000  rep 2/5  result = 0.785388  sigma = 0.000007  tempo = 4.395803 s  OK (1.45 sigma)
+[serial P=1] calls=500000000  rep 3/5  result = 0.785388  sigma = 0.000007  tempo = 4.415788 s  OK (1.45 sigma)
+[serial P=1] calls=500000000  rep 4/5  result = 0.785388  sigma = 0.000007  tempo = 4.435995 s  OK (1.45 sigma)
+[serial P=1] calls=500000000  rep 5/5  result = 0.785388  sigma = 0.000007  tempo = 4.427750 s  OK (1.45 sigma)
+  -> Resumo serial P=1 calls=500000000 (n=5): 4.414601 +/- 0.017833 s (CV=0.40%) | vazao = 113.261 M calls/s [OK]
+[serial P=1] calls=1000000000 rep 1/5  result = 0.785395  sigma = 0.000005  tempo = 8.888936 s  OK (0.63 sigma)
+[serial P=1] calls=1000000000 rep 2/5  result = 0.785395  sigma = 0.000005  tempo = 8.832005 s  OK (0.63 sigma)
+[serial P=1] calls=1000000000 rep 3/5  result = 0.785395  sigma = 0.000005  tempo = 8.894965 s  OK (0.63 sigma)
+[serial P=1] calls=1000000000 rep 4/5  result = 0.785395  sigma = 0.000005  tempo = 8.792893 s  OK (0.63 sigma)
+[serial P=1] calls=1000000000 rep 5/5  result = 0.785395  sigma = 0.000005  tempo = 8.822523 s  OK (0.63 sigma)
+  -> Resumo serial P=1 calls=1000000000 (n=5): 8.846264 +/- 0.044182 s (CV=0.50%) | vazao = 113.042 M calls/s [OK]
+
+--- MPI P=1 ---
+[mpi    P=1] calls=1000000    rep 1/5  result = 0.785297  sigma = 0.000161  tempo = 0.009009 s  OK (0.63 sigma)
+[mpi    P=1] calls=1000000    rep 2/5  result = 0.785297  sigma = 0.000161  tempo = 0.008841 s  OK (0.63 sigma)
+[mpi    P=1] calls=1000000    rep 3/5  result = 0.785297  sigma = 0.000161  tempo = 0.008849 s  OK (0.63 sigma)
+[mpi    P=1] calls=1000000    rep 4/5  result = 0.785297  sigma = 0.000161  tempo = 0.008783 s  OK (0.63 sigma)
+[mpi    P=1] calls=1000000    rep 5/5  result = 0.785297  sigma = 0.000161  tempo = 0.008795 s  OK (0.63 sigma)
+  -> Resumo mpi P=1 calls=1000000 (n=5): 0.008855 +/- 0.000090 s (CV=1.02%) | vazao = 112.925 M calls/s [OK]
+[mpi    P=1] calls=10000000   rep 1/5  result = 0.785409  sigma = 0.000051  tempo = 0.087707 s  OK (0.21 sigma)
+[mpi    P=1] calls=10000000   rep 2/5  result = 0.785409  sigma = 0.000051  tempo = 0.087839 s  OK (0.21 sigma)
+[mpi    P=1] calls=10000000   rep 3/5  result = 0.785409  sigma = 0.000051  tempo = 0.088013 s  OK (0.21 sigma)
+[mpi    P=1] calls=10000000   rep 4/5  result = 0.785409  sigma = 0.000051  tempo = 0.088165 s  OK (0.21 sigma)
+[mpi    P=1] calls=10000000   rep 5/5  result = 0.785409  sigma = 0.000051  tempo = 0.087722 s  OK (0.21 sigma)
+  -> Resumo mpi P=1 calls=10000000 (n=5): 0.087889 +/- 0.000197 s (CV=0.22%) | vazao = 113.780 M calls/s [OK]
+[mpi    P=1] calls=100000000  rep 1/5  result = 0.785412  sigma = 0.000016  tempo = 0.878687 s  OK (0.86 sigma)
+[mpi    P=1] calls=100000000  rep 2/5  result = 0.785412  sigma = 0.000016  tempo = 0.878998 s  OK (0.86 sigma)
+[mpi    P=1] calls=100000000  rep 3/5  result = 0.785412  sigma = 0.000016  tempo = 0.875912 s  OK (0.86 sigma)
+[mpi    P=1] calls=100000000  rep 4/5  result = 0.785412  sigma = 0.000016  tempo = 0.877564 s  OK (0.86 sigma)
+[mpi    P=1] calls=100000000  rep 5/5  result = 0.785412  sigma = 0.000016  tempo = 0.895066 s  OK (0.86 sigma)
+  -> Resumo mpi P=1 calls=100000000 (n=5): 0.881245 +/- 0.007820 s (CV=0.89%) | vazao = 113.476 M calls/s [OK]
+[mpi    P=1] calls=500000000  rep 1/5  result = 0.785401  sigma = 0.000007  tempo = 4.485305 s  OK (0.41 sigma)
+[mpi    P=1] calls=500000000  rep 2/5  result = 0.785401  sigma = 0.000007  tempo = 4.421277 s  OK (0.41 sigma)
+[mpi    P=1] calls=500000000  rep 3/5  result = 0.785401  sigma = 0.000007  tempo = 4.406716 s  OK (0.41 sigma)
+[mpi    P=1] calls=500000000  rep 4/5  result = 0.785401  sigma = 0.000007  tempo = 4.405248 s  OK (0.41 sigma)
+[mpi    P=1] calls=500000000  rep 5/5  result = 0.785401  sigma = 0.000007  tempo = 4.378491 s  OK (0.41 sigma)
+  -> Resumo mpi P=1 calls=500000000 (n=5): 4.419407 +/- 0.039943 s (CV=0.90%) | vazao = 113.137 M calls/s [OK]
+[mpi    P=1] calls=1000000000 rep 1/5  result = 0.785403  sigma = 0.000005  tempo = 8.936312 s  OK (0.97 sigma)
+[mpi    P=1] calls=1000000000 rep 2/5  result = 0.785403  sigma = 0.000005  tempo = 8.800772 s  OK (0.97 sigma)
+[mpi    P=1] calls=1000000000 rep 3/5  result = 0.785403  sigma = 0.000005  tempo = 8.797198 s  OK (0.97 sigma)
+[mpi    P=1] calls=1000000000 rep 4/5  result = 0.785403  sigma = 0.000005  tempo = 8.807167 s  OK (0.97 sigma)
+[mpi    P=1] calls=1000000000 rep 5/5  result = 0.785403  sigma = 0.000005  tempo = 8.994994 s  OK (0.97 sigma)
+  -> Resumo mpi P=1 calls=1000000000 (n=5): 8.867289 +/- 0.092229 s (CV=1.04%) | vazao = 112.774 M calls/s [OK]
+
+--- MPI P=4 ---
+[mpi    P=4] calls=1000000    rep 1/5  result = 0.785311  sigma = 0.000161  tempo = 0.002493 s  OK (0.54 sigma)
+[mpi    P=4] calls=1000000    rep 2/5  result = 0.785311  sigma = 0.000161  tempo = 0.002581 s  OK (0.54 sigma)
+[mpi    P=4] calls=1000000    rep 3/5  result = 0.785311  sigma = 0.000161  tempo = 0.002297 s  OK (0.54 sigma)
+[mpi    P=4] calls=1000000    rep 4/5  result = 0.785311  sigma = 0.000161  tempo = 0.002241 s  OK (0.54 sigma)
+[mpi    P=4] calls=1000000    rep 5/5  result = 0.785311  sigma = 0.000161  tempo = 0.004077 s  OK (0.54 sigma)
+  -> Resumo mpi P=4 calls=1000000 (n=5): 0.002738 +/- 0.000761 s (CV=27.81%) | vazao = 365.257 M calls/s [OK]
+[mpi    P=4] calls=10000000   rep 1/5  result = 0.785338  sigma = 0.000051  tempo = 0.029988 s  OK (1.18 sigma)
+[mpi    P=4] calls=10000000   rep 2/5  result = 0.785338  sigma = 0.000051  tempo = 0.029939 s  OK (1.18 sigma)
+[mpi    P=4] calls=10000000   rep 3/5  result = 0.785338  sigma = 0.000051  tempo = 0.022230 s  OK (1.18 sigma)
+[mpi    P=4] calls=10000000   rep 4/5  result = 0.785338  sigma = 0.000051  tempo = 0.022437 s  OK (1.18 sigma)
+[mpi    P=4] calls=10000000   rep 5/5  result = 0.785338  sigma = 0.000051  tempo = 0.022222 s  OK (1.18 sigma)
+  -> Resumo mpi P=4 calls=10000000 (n=5): 0.025363 +/- 0.004200 s (CV=16.56%) | vazao = 394.272 M calls/s [OK]
+[mpi    P=4] calls=100000000  rep 1/5  result = 0.785392  sigma = 0.000016  tempo = 0.250471 s  OK (0.39 sigma)
+[mpi    P=4] calls=100000000  rep 2/5  result = 0.785392  sigma = 0.000016  tempo = 0.276715 s  OK (0.39 sigma)
+[mpi    P=4] calls=100000000  rep 3/5  result = 0.785392  sigma = 0.000016  tempo = 0.260445 s  OK (0.39 sigma)
+[mpi    P=4] calls=100000000  rep 4/5  result = 0.785392  sigma = 0.000016  tempo = 0.271716 s  OK (0.39 sigma)
+[mpi    P=4] calls=100000000  rep 5/5  result = 0.785392  sigma = 0.000016  tempo = 0.274413 s  OK (0.39 sigma)
+  -> Resumo mpi P=4 calls=100000000 (n=5): 0.266752 +/- 0.011039 s (CV=4.14%) | vazao = 374.880 M calls/s [OK]
+[mpi    P=4] calls=500000000  rep 1/5  result = 0.785401  sigma = 0.000007  tempo = 1.271208 s  OK (0.41 sigma)
+[mpi    P=4] calls=500000000  rep 2/5  result = 0.785401  sigma = 0.000007  tempo = 1.364036 s  OK (0.41 sigma)
+[mpi    P=4] calls=500000000  rep 3/5  result = 0.785401  sigma = 0.000007  tempo = 1.297931 s  OK (0.41 sigma)
+[mpi    P=4] calls=500000000  rep 4/5  result = 0.785401  sigma = 0.000007  tempo = 1.273478 s  OK (0.41 sigma)
+[mpi    P=4] calls=500000000  rep 5/5  result = 0.785401  sigma = 0.000007  tempo = 1.260644 s  OK (0.41 sigma)
+  -> Resumo mpi P=4 calls=500000000 (n=5): 1.293459 +/- 0.041750 s (CV=3.23%) | vazao = 386.560 M calls/s [OK]
+[mpi    P=4] calls=1000000000 rep 1/5  result = 0.785405  sigma = 0.000005  tempo = 2.767502 s  OK (1.37 sigma)
+[mpi    P=4] calls=1000000000 rep 2/5  result = 0.785405  sigma = 0.000005  tempo = 2.615265 s  OK (1.37 sigma)
+[mpi    P=4] calls=1000000000 rep 3/5  result = 0.785405  sigma = 0.000005  tempo = 2.623075 s  OK (1.37 sigma)
+[mpi    P=4] calls=1000000000 rep 4/5  result = 0.785405  sigma = 0.000005  tempo = 2.649606 s  OK (1.37 sigma)
+[mpi    P=4] calls=1000000000 rep 5/5  result = 0.785405  sigma = 0.000005  tempo = 2.589914 s  OK (1.37 sigma)
+  -> Resumo mpi P=4 calls=1000000000 (n=5): 2.649072 +/- 0.069542 s (CV=2.63%) | vazao = 377.491 M calls/s [OK]
+
+--- MPI P=8 ---
+[mpi    P=8] calls=1000000    rep 1/5  result = 0.785360  sigma = 0.000161  tempo = 0.002016 s  OK (0.24 sigma)
+[mpi    P=8] calls=1000000    rep 2/5  result = 0.785360  sigma = 0.000161  tempo = 0.002012 s  OK (0.24 sigma)
+[mpi    P=8] calls=1000000    rep 3/5  result = 0.785360  sigma = 0.000161  tempo = 0.002016 s  OK (0.24 sigma)
+[mpi    P=8] calls=1000000    rep 4/5  result = 0.785360  sigma = 0.000161  tempo = 0.002014 s  OK (0.24 sigma)
+[mpi    P=8] calls=1000000    rep 5/5  result = 0.785360  sigma = 0.000161  tempo = 0.002506 s  OK (0.24 sigma)
+  -> Resumo mpi P=8 calls=1000000 (n=5): 0.002113 +/- 0.000220 s (CV=10.40%) | vazao = 473.306 M calls/s [OK]
+[mpi    P=8] calls=10000000   rep 1/5  result = 0.785390  sigma = 0.000051  tempo = 0.020541 s  OK (0.16 sigma)
+[mpi    P=8] calls=10000000   rep 2/5  result = 0.785390  sigma = 0.000051  tempo = 0.024098 s  OK (0.16 sigma)
+[mpi    P=8] calls=10000000   rep 3/5  result = 0.785390  sigma = 0.000051  tempo = 0.020022 s  OK (0.16 sigma)
+[mpi    P=8] calls=10000000   rep 4/5  result = 0.785390  sigma = 0.000051  tempo = 0.018736 s  OK (0.16 sigma)
+[mpi    P=8] calls=10000000   rep 5/5  result = 0.785390  sigma = 0.000051  tempo = 0.018198 s  OK (0.16 sigma)
+  -> Resumo mpi P=8 calls=10000000 (n=5): 0.020319 +/- 0.002314 s (CV=11.39%) | vazao = 492.150 M calls/s [OK]
+[mpi    P=8] calls=100000000  rep 1/5  result = 0.785426  sigma = 0.000016  tempo = 0.187780 s  OK (1.74 sigma)
+[mpi    P=8] calls=100000000  rep 2/5  result = 0.785426  sigma = 0.000016  tempo = 0.208725 s  OK (1.74 sigma)
+[mpi    P=8] calls=100000000  rep 3/5  result = 0.785426  sigma = 0.000016  tempo = 0.166335 s  OK (1.74 sigma)
+[mpi    P=8] calls=100000000  rep 4/5  result = 0.785426  sigma = 0.000016  tempo = 0.179260 s  OK (1.74 sigma)
+[mpi    P=8] calls=100000000  rep 5/5  result = 0.785426  sigma = 0.000016  tempo = 0.184087 s  OK (1.74 sigma)
+  -> Resumo mpi P=8 calls=100000000 (n=5): 0.185237 +/- 0.015431 s (CV=8.33%) | vazao = 539.848 M calls/s [OK]
+[mpi    P=8] calls=500000000  rep 1/5  result = 0.785395  sigma = 0.000007  tempo = 0.872848 s  OK (0.45 sigma)
+[mpi    P=8] calls=500000000  rep 2/5  result = 0.785395  sigma = 0.000007  tempo = 0.883418 s  OK (0.45 sigma)
+[mpi    P=8] calls=500000000  rep 3/5  result = 0.785395  sigma = 0.000007  tempo = 0.838942 s  OK (0.45 sigma)
+[mpi    P=8] calls=500000000  rep 4/5  result = 0.785395  sigma = 0.000007  tempo = 0.910814 s  OK (0.45 sigma)
+[mpi    P=8] calls=500000000  rep 5/5  result = 0.785395  sigma = 0.000007  tempo = 0.865050 s  OK (0.45 sigma)
+  -> Resumo mpi P=8 calls=500000000 (n=5): 0.874214 +/- 0.026240 s (CV=3.00%) | vazao = 571.942 M calls/s [OK]
+[mpi    P=8] calls=1000000000 rep 1/5  result = 0.785402  sigma = 0.000005  tempo = 1.665688 s  OK (0.77 sigma)
+[mpi    P=8] calls=1000000000 rep 2/5  result = 0.785402  sigma = 0.000005  tempo = 1.623915 s  OK (0.77 sigma)
+[mpi    P=8] calls=1000000000 rep 3/5  result = 0.785402  sigma = 0.000005  tempo = 1.684184 s  OK (0.77 sigma)
+[mpi    P=8] calls=1000000000 rep 4/5  result = 0.785402  sigma = 0.000005  tempo = 1.656583 s  OK (0.77 sigma)
+[mpi    P=8] calls=1000000000 rep 5/5  result = 0.785402  sigma = 0.000005  tempo = 1.631026 s  OK (0.77 sigma)
+  -> Resumo mpi P=8 calls=1000000000 (n=5): 1.652279 +/- 0.024862 s (CV=1.50%) | vazao = 605.225 M calls/s [OK]
+
+================================================================================
+Resultado
+================================================================================
+  testes/dados/lucas/ambiente.txt
+  testes/dados/lucas/cuda_ambiente.txt
+  testes/dados/lucas/cuda_execucoes.csv
+  testes/dados/lucas/cuda_resumo.csv
+  testes/dados/lucas/execucao.log
+  testes/dados/lucas/mpi_execucoes.csv
+  testes/dados/lucas/mpi_resumo.csv
+  testes/dados/lucas/openmp_execucoes.csv
+  testes/dados/lucas/openmp_resumo.csv
+  testes/dados/lucas/serial_execucoes.csv
+  testes/dados/lucas/serial_resumo.csv
+
+Todas as verificações passaram.
